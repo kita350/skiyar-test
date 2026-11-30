@@ -158,11 +158,11 @@ body[data-mk="rf"] .story .bub.mine,body[data-mk="rf"] .story .bub.out{backgroun
 body[data-mk="rf"] .story .bub-btn,body[data-mk="rf"] .story .bk-btn{background:var(--tg);color:#fff}
 
 /* сцена «4 сервиса → 1 подписка» */
-.mo .rf-cmp-grid.mo-pre .rf-cmp-it{opacity:1;transform:none}
-.mo .rf-cmp-grid.in .rf-cmp-it{opacity:.62;transform:translateX(-14px) scale(.97);transition:opacity .6s var(--mo-out),transform .7s var(--mo-ease);transition-delay:calc(.5s + var(--k,0) * 120ms)}
+.mo .rf-cmp-grid.mo-pre:not([data-stg]) .rf-cmp-it{opacity:1;transform:none}
+.mo .rf-cmp-grid.in[data-stg] .rf-cmp-it{opacity:.62;transform:translateX(-14px) scale(.97);transition:opacity .6s var(--mo-out),transform .7s var(--mo-ease);transition-delay:calc(.5s + var(--k,0) * 120ms)}
 .rf-cmp-grid .rf-cmp-it:nth-child(2){--k:0}.rf-cmp-grid .rf-cmp-it:nth-child(3){--k:1}.rf-cmp-grid .rf-cmp-it:nth-child(4){--k:2}.rf-cmp-grid .rf-cmp-it:nth-child(5){--k:3}
 .mo .rf-cmp-grid.in .rf-cmp-us{transform:scale(1.015);transition:transform .7s var(--mo-ease) 1s}
-@media (max-width:899px){ .mo .rf-cmp-grid.in .rf-cmp-it{transform:translateY(-6px) scale(.98)} }
+@media (max-width:899px){ .mo .rf-cmp-grid.in[data-stg] .rf-cmp-it{transform:translateY(-6px) scale(.98)} }
 
 /* форма «Пришлём пример» */
 .rf-form{display:grid;gap:12px;margin-top:22px;max-width:520px}
@@ -175,3 +175,9 @@ body[data-mk="rf"] .story .bub-btn,body[data-mk="rf"] .story .bk-btn{background:
 .rf-form-alt{margin:0;font-size:14px}
 .rf-form-alt a{color:var(--sky)}
 @media (min-width:900px){ .rf-bento .t-map .ymap{flex:1;min-height:300px} }
+/* строку состояния в телефонах вкладок рисует phone3d-ind.js (.p3-sb) — шапка чата ниже неё */
+.rf-scr{padding-top:40px}
+.rf-scr .rf-tg-hd{background:#fff}
+.rf-scr{position:relative}
+.rf-scr::after{content:"Сообщение";position:absolute;left:12px;right:12px;bottom:14px;height:36px;border-radius:18px;background:#fff;color:#9aa3ad;font-size:13px;line-height:36px;padding-left:14px}
+.rf-scr .rf-tg-body{padding-bottom:64px}
