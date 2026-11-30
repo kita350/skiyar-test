@@ -3,16 +3,16 @@
 :root{--mo-ease:cubic-bezier(.2,.8,.2,1.08);--mo-out:cubic-bezier(.16,1,.3,1)}
 
 /* 1. заголовки по словам */
-.mo .mo-h .mw{display:inline-block;opacity:0;transform:translateY(.38em)}
+.mo .mo-h .mw{display:inline-block;max-width:100%;opacity:0;transform:translateY(.7em) rotate(2deg)}
 .mo .mo-h.in .mw{opacity:1;transform:none;transition:opacity .5s var(--mo-out),transform .6s var(--mo-ease);transition-delay:calc(var(--i) * 70ms)}
+.mo .mo-sub{opacity:0;transform:translateY(16px)}
+.mo .mo-sub.in{opacity:1;transform:none;transition:opacity .6s var(--mo-out) .25s,transform .8s var(--mo-ease) .25s}
 
 /* 3. переписки и списки по очереди */
 .mo .mo-pre[data-seq] > *{opacity:0;transform:translateY(10px) scale(.98)}
 .mo .mo-pre[data-seq] > .on{opacity:1;transform:none;transition:opacity .4s var(--mo-out),transform .45s var(--mo-ease)}
-.mo-typing{align-self:flex-start;display:inline-flex;gap:4px;padding:10px 12px;border-radius:14px;background:#fff;opacity:1}
-.mo .mo-typing i{width:6px;height:6px;border-radius:50%;background:#9aa3ad;animation:mo-dot .9s var(--mo-out) infinite}
-.mo-typing i:nth-child(2){animation-delay:.15s}.mo-typing i:nth-child(3){animation-delay:.3s}
-@keyframes mo-dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+.mo .mo-typing{align-self:flex-start;display:inline-flex;gap:4px;padding:10px 12px;border-radius:14px;background:#fff;opacity:1}
+.mo .mo-typing i{width:6px;height:6px;border-radius:50%;background:#9aa3ad}
 
 /* 4. отклик на нажатие и наведение */
 .mo .btn{transition:transform .4s var(--mo-ease)}
@@ -21,7 +21,8 @@
 .mo .bill button:active,.mo .mkt a:active{transform:scale(.96)}
 @media (hover:hover){
   .mo .pkt,.mo .rf-get-grid article,.mo .rf-for-grid li,.mo .bn-grid .tile{transition:transform .4s var(--mo-ease)}
-  .mo .pkt:hover,.mo .rf-get-grid article:hover,.mo .rf-for-grid li:hover,.mo .bn-grid .tile:hover{transform:translateY(-3px)}
+  .mo .pkt:hover,.mo .rf-get-grid article:hover,.mo .rf-for-grid li:hover{transform:translateY(-3px)!important}
+  .mo .bn-grid .tile:hover{transform:translateY(-3px)!important}
 }
 @media (prefers-reduced-motion:reduce){ .btn,.pkt,.rf-get-grid article,.rf-for-grid li,.bn-grid .tile{transition:none!important;transform:none!important} }
 @media (prefers-reduced-motion:reduce){ .st-tap,.st-tap::before,.st-tap::after{animation:none!important} }
@@ -63,27 +64,37 @@
 @keyframes mo-tabin{from{opacity:0;transform:translateY(var(--mo-tab-y,14px))}to{opacity:1;transform:none}}
 
 .mo .bill{position:relative}
-.mo .bill-pill{position:absolute;left:4px;top:4px;bottom:4px;border-radius:9px;background:var(--white);transition:transform .45s var(--mo-ease),width .45s var(--mo-ease);z-index:0;pointer-events:none}
+.mo .bill-pill{position:absolute;left:4px;top:4px;bottom:4px;border-radius:9px;background:var(--white);transition:transform .45s var(--mo-ease);z-index:0;pointer-events:none}
 .mo .bill button{position:relative;z-index:1}
 .mo .bill button[aria-checked="true"]{background:none}
 
-@supports (animation-timeline: view()){
-  @media (min-width:900px){
-    @keyframes mo-par{from{transform:translateY(28px)}to{transform:translateY(-28px)}}
-    .mo .gr-scene,.mo .ymap,.mo .noti,.mo .rf-tg{animation:mo-par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-  }
-  .mo #story .gr-scene,.mo #story .ymap{animation:none}
-}
 @media (max-width:899px){
   .mo .hero:not(.mo-hero) h1,.mo .hero:not(.mo-hero) .h-price,.mo .hero:not(.mo-hero) .sub,.mo .hero:not(.mo-hero) .h-for,.mo .hero:not(.mo-hero) .cta,.mo .hero:not(.mo-hero) .dm-hint{transform:translateY(9px)}
   .mo .hero:not(.mo-hero) .live{transform:translateY(12px) scale(.985)}
   .mo [data-stg]:not(.in) > *{transform:translateY(12px)}
   .mo .in-panel{--mo-tab-y:7px}
-  .mo .mo-h:not(.in) .mw{transform:translateY(.19em)}
+  .mo .mo-h:not(.in) .mw{transform:translateY(.45em) rotate(2deg)}
+  .mo .mo-sub:not(.in){transform:translateY(10px)}
   .mo .mo-pre[data-seq] > :not(.on){transform:translateY(5px) scale(.99)}
-  @keyframes mo-dot-mobile{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-1.5px);opacity:1}}
-  .mo .mo-typing i{animation-name:mo-dot-mobile}
+}
+@supports (animation-timeline: view()){
+  @keyframes mo-rise{from{opacity:0;translate:0 44px;scale:.94}}
+  .mo [data-stg] > *{animation:mo-rise var(--mo-out) both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  .mo [data-stg]:not(.in) > *{opacity:1;transform:none}
+  .mo [data-stg].in > *{transition:none}
+
+  /* Сохраняем обрезку, не создавая вложенный scroll-контейнер для view(). */
+  .mo .gr-col,.mo .bn-grid .tile{overflow:clip}
+  @keyframes mo-par{from{transform:translateY(28px)}to{transform:translateY(-28px)}}
+  .mo .gr-scene,.mo .ymap,.mo .noti,.mo .rf-tg{animation:mo-par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  @media (max-width:899px){
+    @keyframes mo-rise{from{opacity:0;translate:0 32px;scale:.95}}
+    @keyframes mo-par-m{from{transform:translateY(14px)}to{transform:translateY(-14px)}}
+    .mo .gr-scene,.mo .ymap,.mo .noti,.mo .rf-tg{animation-name:mo-par-m}
+  }
+  .mo #story .gr-scene,.mo #story .ymap{animation:none}
 }
 @media (max-width:899px) and (hover:hover){
-  .mo .pkt:hover,.mo .rf-get-grid article:hover,.mo .rf-for-grid li:hover,.mo .bn-grid .tile:hover{transform:translateY(-1.5px)}
+  .mo .pkt:hover,.mo .rf-get-grid article:hover,.mo .rf-for-grid li:hover{transform:translateY(-1.5px)!important}
+  .mo .bn-grid .tile:hover{transform:translateY(-1.5px)!important}
 }

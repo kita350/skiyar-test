@@ -19,7 +19,9 @@
       t.data.split(/( +)/).forEach(function (part) {
         if (!part) return;
         if (/^ +$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-        var s = document.createElement("span"); s.className = "mw"; s.style.setProperty("--i", i++); s.textContent = part; frag.appendChild(s);
+        var s = document.createElement("span"); s.className = "mw"; s.style.setProperty("--i", i++);
+        s.textContent = part;
+        frag.appendChild(s);
       });
       t.parentNode.replaceChild(frag, t);
     });
@@ -117,7 +119,16 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
       if (window.SITE && window.SITE.onRender) window.SITE.onRender.push(place);
     });
-    document.querySelectorAll("main section h2").forEach(function (h) { if (!h.closest(".hero")) { splitWords(h); ioH.observe(h); } });
+    document.querySelectorAll("main section h2").forEach(function (h) {
+      if (h.closest(".hero")) return;
+      splitWords(h);
+      ioH.observe(h);
+      var sub = h.nextElementSibling;
+      if (sub && sub.tagName === "P") {
+        sub.classList.add("mo-sub");
+        ioH.observe(sub);
+      }
+    });
     document.querySelectorAll("[data-count], .pl-x, .rep-r b").forEach(function (el) { el._moCount = true; io.observe(el); });
     document.querySelectorAll("[data-seq], [data-in]").forEach(function (el) { el.classList.add("mo-pre"); io.observe(el); });
   }
