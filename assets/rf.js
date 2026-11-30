@@ -817,8 +817,9 @@ document.documentElement.classList.add("js");
 
   // 3. переписки: дети [data-seq] по очереди; перед ребёнком с data-typing — точки «печатает»
   function seq(box) {
-    var kids = [].slice.call(box.children), d = 150, gap = +box.getAttribute("data-seq") || 420;
-    kids.forEach(function (k) {
+    var kids = [].slice.call(box.children), d = 250, gap = +box.getAttribute("data-seq") || 420;
+    kids[0] && kids[0].classList.add("on");
+    kids.slice(1).forEach(function (k) {
       if (k.hasAttribute("data-typing")) {
         var dots = document.createElement("div"); dots.className = "mo-typing"; dots.innerHTML = "<i></i><i></i><i></i>";
         var at = d; setTimeout(function () { box.insertBefore(dots, k); }, at);

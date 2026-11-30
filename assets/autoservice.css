@@ -1212,7 +1212,7 @@ h1,h2,h3{text-wrap:balance}
 .mo .pkt:hover,.mo .rf-get-grid article:hover,.mo .rf-for-grid li:hover,.mo .bn-grid .tile:hover{transform:translateY(-3px)}
 }
 @media (prefers-reduced-motion:reduce){ .btn,.pkt,.rf-get-grid article,.rf-for-grid li,.bn-grid .tile{transition:none!important;transform:none!important} }
-@media (prefers-reduced-motion:reduce){ .st-tap{animation:none!important} }
+@media (prefers-reduced-motion:reduce){ .st-tap,.st-tap::before,.st-tap::after{animation:none!important} }
 .mo .hero h1,.mo .hero .h-price,.mo .hero .sub,.mo .hero .h-for,.mo .hero .cta,.mo .hero .dm-hint{opacity:0;transform:translateY(18px)}
 .mo .hero.mo-hero h1,.mo .hero.mo-hero .h-price,.mo .hero.mo-hero .sub,.mo .hero.mo-hero .h-for,.mo .hero.mo-hero .cta,.mo .hero.mo-hero .dm-hint{opacity:1;transform:none;transition:opacity .6s var(--mo-out),transform .8s var(--mo-ease)}
 .mo .hero.mo-hero h1{transition-delay:0ms}
@@ -1234,9 +1234,10 @@ h1,h2,h3{text-wrap:balance}
 .mo [data-stg].in > :nth-child(3){transition-delay:calc(2 * 70ms)}
 .mo [data-stg].in > :nth-child(4){transition-delay:calc(3 * 70ms)}
 .mo [data-stg].in > :nth-child(5){transition-delay:calc(4 * 70ms)}
-.mo [data-stg].in > :nth-child(6){transition-delay:calc(5 * 70ms)}
-.mo [data-stg].in > :nth-child(7){transition-delay:calc(6 * 70ms)}
-.mo [data-stg].in > :nth-child(8){transition-delay:calc(7 * 70ms)}
+.mo [data-stg].in > :nth-child(6){transition-delay:350ms}
+.mo [data-stg].in > :nth-child(7){transition-delay:350ms}
+.mo [data-stg].in > :nth-child(8){transition-delay:350ms}
+.mo [data-stg].in > :nth-child(n+9){transition-delay:350ms}
 .mo .in-panel.mo-tab .in-info{animation:mo-tabin .5s var(--mo-ease) both}
 .mo .in-panel.mo-tab .in-phone{animation:mo-tabin .6s var(--mo-ease) both .05s}
 @keyframes mo-tabin{from{opacity:0;transform:translateY(var(--mo-tab-y,14px))}to{opacity:1;transform:none}}
@@ -1247,8 +1248,9 @@ h1,h2,h3{text-wrap:balance}
 @supports (animation-timeline: view()){
 @media (min-width:900px){
 @keyframes mo-par{from{transform:translateY(28px)}to{transform:translateY(-28px)}}
-.mo .gr-scene,.mo .ymap,.mo .noti,.mo .rf-tg,.mo .bn-grid .tile .day,.mo .bn-grid .tile .rep{animation:mo-par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+.mo .gr-scene,.mo .ymap,.mo .noti,.mo .rf-tg{animation:mo-par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 }
+.mo #story .gr-scene,.mo #story .ymap{animation:none}
 }
 @media (max-width:899px){
 .mo .hero:not(.mo-hero) h1,.mo .hero:not(.mo-hero) .h-price,.mo .hero:not(.mo-hero) .sub,.mo .hero:not(.mo-hero) .h-for,.mo .hero:not(.mo-hero) .cta,.mo .hero:not(.mo-hero) .dm-hint{transform:translateY(9px)}
