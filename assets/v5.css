@@ -857,4 +857,4 @@ h1,h2,h3{text-wrap:balance}
 .fin-c a[href^="mailto:"]{white-space:nowrap}
 
 /* ИИ-чат над кнопкой WhatsApp: подвал армянских страниц не прячется под двумя кнопками */
-@media (max-width:899px){ body:not([data-mk]) .foot{padding-bottom:130px} }
+@media (max-width:899px){ body:not([data-mk]) .foot{padding-bottom:160px} }

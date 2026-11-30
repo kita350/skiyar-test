@@ -1,0 +1,233 @@
+<!doctype html>
+<!-- Шаблон страницы ниши (ТЗ ч.7). 8/shop//shop и ключи n_* подставляет tools/build.mjs из PAGES. -->
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сайт для магазина с каталогом и заказами — SKIYAR</title>
+<meta name="description" content="Свой сайт магазина на трёх языках: цены, наличие, корзина и заказ в WhatsApp. Доставка или самовывоз, карточка Google. От 20 000 ֏ в месяц.">
+<link rel="canonical" href="https://kita350.github.io/ru/shop.html">
+<link rel="alternate" hreflang="hy" href="https://kita350.github.io/shop.html">
+<link rel="alternate" hreflang="ru" href="https://kita350.github.io/ru/shop.html">
+<link rel="alternate" hreflang="en" href="https://kita350.github.io/en/shop.html">
+<link rel="alternate" hreflang="x-default" href="https://kita350.github.io/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKIYAR">
+<meta property="og:title" content="Сайт для магазина с каталогом и заказами — SKIYAR">
+<meta property="og:description" content="Свой сайт магазина на трёх языках: цены, наличие, корзина и заказ в WhatsApp. Доставка или самовывоз, карточка Google. От 20 000 ֏ в месяц.">
+<meta property="og:url" content="https://kita350.github.io/ru/shop.html">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://kita350.github.io/assets/img/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#02030A">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/img/fonts/manrope-latin-800.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/img/fonts/manrope-latin-400.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/img/fonts/manrope-cyrillic-800.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/img/fonts/manrope-cyrillic-400.woff2">
+<link rel="stylesheet" href="../assets/shop.css?v=16e07076">
+<script>window.SKIYAR_DEMOS={"salon":{"hy":"demo/salon/?lang=hy","ru":"demo/salon/?lang=ru","en":"demo/salon/?lang=en","rf":"","premium":false},"restaurant":{"hy":"demo/restaurant/?lang=hy","ru":"demo/restaurant/?lang=ru","en":"demo/restaurant/?lang=en","rf":"","premium":false},"hotel":{"hy":"demo/hotel/?lang=hy","ru":"demo/hotel/?lang=ru","en":"demo/hotel/?lang=en","rf":"","premium":false},"auto":{"hy":"https://varpet.skiyar-templates.workers.dev/","ru":"https://varpet.skiyar-templates.workers.dev/ru/","en":"https://varpet.skiyar-templates.workers.dev/en/","rf":"","premium":true},"clinic":{"hy":"demo/clinic/?lang=hy","ru":"demo/clinic/?lang=ru","en":"demo/clinic/?lang=en","rf":"","premium":false},"courses":{"hy":"demo/courses/?lang=hy","ru":"demo/courses/?lang=ru","en":"demo/courses/?lang=en","rf":"","premium":false},"realty":{"hy":"demo/realty/?lang=hy","ru":"demo/realty/?lang=ru","en":"demo/realty/?lang=en","rf":"","premium":false},"repair":{"hy":"demo/repair/?lang=hy","ru":"demo/repair/?lang=ru","en":"demo/repair/?lang=en","rf":"","premium":false},"shop":{"hy":"https://tsiran.skiyar-templates.workers.dev/","ru":"https://tsiran.skiyar-templates.workers.dev/ru/","en":"https://tsiran.skiyar-templates.workers.dev/en/","rf":"","premium":true}};</script>
+<script>window.PAGE_LANG="ru";document.documentElement.classList.add("ph3d")</script>
+<script src="../assets/shop.js?v=16e07076" defer></script>
+</head>
+<body data-lang="hy" data-niche="8">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="./"><i>S</i>SKIYAR</a>
+    <div class="nav-panel" id="navPanel">
+      <nav class="nav-links"><a href="packages.html" data-t="navPk">Пакеты</a><a href="index.html#biz" data-t="navDemo">Ниши</a><a href="index.html#faq" data-t="navFaq">Вопросы</a></nav>
+      <div class="langs" role="group" data-t-aria="langAria" aria-label="Язык сайта">
+        <a href="../shop.html" hreflang="hy" data-lang-btn="hy">Հայ</a><a href="../ru/shop.html" hreflang="ru" data-lang-btn="ru" aria-current="page">Рус</a><a href="../en/shop.html" hreflang="en" data-lang-btn="en">Eng</a>
+      </div>
+      <div class="mkt" role="group" data-t-aria="mktAria" aria-label="Страна"><a href="./" aria-current="page" data-t="mktAm">Армения</a><a href="../rf/" data-t="mktRu">Россия</a></div>
+    </div>
+    <span class="nav-clock" aria-hidden="true">23:47</span>
+    <details class="lang-dd">
+      <summary data-t-aria="langAria" aria-label="Язык сайта"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-cur"></span></summary>
+      <div class="langs lang-menu" role="group" data-t-aria="langAria" aria-label="Язык сайта">
+        <a href="../shop.html" hreflang="hy" data-lang-btn="hy">Հայ</a><a href="../ru/shop.html" hreflang="ru" data-lang-btn="ru" aria-current="page">Рус</a><a href="../en/shop.html" hreflang="en" data-lang-btn="en">Eng</a>
+      </div>
+    </details>
+    <a class="nav-demo" target="_blank" rel="noopener" data-wa="sh_wa" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE-%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20" data-t="navCta" data-t-aria="navCtaAria" aria-label="Написать ДЕМО в WhatsApp">ДЕМО</a>
+    <button type="button" class="nav-burger" aria-expanded="false" aria-controls="navPanel" data-t-aria="menuAria" aria-label="Меню"><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero nz-hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1 data-t="sh_h1">У вас магазин? Каталог на сайте, заказ в WhatsApp</h1>
+      <p class="h-price" data-t="sh_price">Lite 20 000 ֏ · Business 30 000 ֏ в месяц</p>
+      <p class="sub" data-t-html="sh_sub">Одежда, электроника, цветы, товары для дома — свой каталог с ценами и наличием. Корзина собирает заказ в сообщение <span class=nw>для WhatsApp</span>.</p>
+      <div class="cta">
+        <a class="btn btn-main" target="_blank" rel="noopener" data-wa="sh_wa" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE-%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20" data-t="sh_cta1">Демо бесплатно — за 1 день</a>
+        <a class="btn btn-line" data-demo="shop/" data-t="sh_cta2" href="https://tsiran.skiyar-templates.workers.dev/ru/" target="_blank" rel="noopener">Посмотреть демо</a>
+      </div>
+      <p class="dm-hint" data-t="dmHint">Пишете название — на следующий день присылаем ссылку. Не понравится — ничего не платите.</p>
+      <p class="pilot" data-t-html="pilot"><b>1‑й месяц бесплатно при договоре на год</b><span>Демо бесплатно → подключение по тарифу → 1‑й месяц бесплатно → дальше по тарифу</span></p>
+    </div>
+    <div class="live" id="live" aria-label="" data-t-aria="lpAria" aria-label="Пример: гость пишет в 23:47 и бронирует сам">
+      <!-- переключатель ниши: тексты src/text/niche.js, логика assets/niche.js -->
+      <div class="niche" role="group" data-t-aria="nicheAria" aria-label="Выберите отрасль">
+        <img class="niche-gor px" src="../assets/img/px/hero-gor-1x.png" width="48" height="72" alt="">
+        <div class="niche-in"><span class="niche-l" data-t="nicheLbl">Ваш бизнес</span><div class="niche-c"></div><p class="niche-p" aria-live="polite"></p></div>
+      </div>
+      <div class="lv-box">
+      <div class="lv-toast" data-step="4"><b data-t="lpToastT">Напоминание отправлено</b><small data-t="lpToastS">11 декабря, Анна ответила «Приедем»</small></div>
+      <div class="lv-phone">
+        <div class="lv-screen">
+          <div class="lv-sb"><span class="lv-time">23:47</span><span class="sbi" aria-hidden="true"><svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 12 5.6 9.1a3.7 3.7 0 0 1 4.8 0z"/><path d="M3.9 7.1a6.4 6.4 0 0 1 8.2 0l-1.1 1.3a4.7 4.7 0 0 0-6 0z"/><path d="M1.6 4.4a9.9 9.9 0 0 1 12.8 0l-1.1 1.3a8.2 8.2 0 0 0-10.6 0z"/></svg><svg viewBox="0 0 27 12" width="25" height="11"><rect x=".6" y=".6" width="22.4" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".45"/><rect x="2.2" y="2.2" width="17" height="7.6" rx="1.8"/><path d="M24.3 4.2v3.6a2 2 0 0 0 0-3.6z" opacity=".45"/></svg></span></div>
+          <div class="lv-hd"><span class="lv-av" aria-hidden="true">V</span><div><b>Velour Lodge</b><small>Instagram</small></div></div>
+          <div class="lv-body">
+            <div class="lv-m lv-out" data-step="0" data-t="lpMsg">Здравствуйте, есть номер на двоих с 12 по 14 декабря?</div>
+            <div class="lv-typing" data-step="1" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="lv-m lv-in" data-step="2"><span class="lv-lbl" data-t="lpAuto">Автоответ · 23:47</span><span data-t="lpAutoT">Сейчас не можем ответить, но свободные даты видно здесь</span><span class="lv-btn" data-t="lpBtn">Забронировать номер</span></div>
+            <div class="lv-m lv-ok" data-step="3"><i aria-hidden="true"></i><span data-t="lpOk">Бронь: 12–14 декабря, номер на двоих</span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <ol class="lv-dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    </div>
+  </div>
+</section>
+<section class="nz-pain" id="pain">
+  <div class="wrap">
+    <h2 data-t="sh_pnT">Знакомо?</h2>
+    <div class="nz-pn">
+      <article><h3 data-t="sh_pn1t">Заказы теряются в директе</h3><p data-t="sh_pn1p">Пока вы обслуживаете покупателя, новые сообщения остаются без ответа. Кто пишет вечером, покупает в другом магазине.</p></article>
+      <article><h3 data-t="sh_pn2t">Одни и те же вопросы</h3><p data-t="sh_pn2p">«Есть размер M?», «Сколько стоит доставка?» — каждый день вы снова пишете одни и те же ответы.</p></article>
+      <article><h3 data-t="sh_pn3t">В Google вас трудно найти</h3><p data-t="sh_pn3p">Без сайта, часов работы и адреса покупатель не понимает, где можно забрать заказ.</p></article>
+    </div>
+  </div>
+</section>
+<section class="how nz-prom" id="promise">
+  <div class="wrap">
+    <div class="how-side">
+      <h2 data-t="sh_promT">Что вы получаете</h2>
+      <p class="lead" data-t="sh_promS">Простыми словами — без программ, которые нужно осваивать.</p>
+    </div>
+    <ol class="steps-l">
+      <li><h3><span data-t="sh_p1t">Каталог с ценами и наличием</span></h3><p data-t="sh_p1p">Товары, фото, размеры и цены — на вашем собственном сайте. Покупатель складывает товары в корзину, она готовит сообщение с заказом в WhatsApp — отправка в один тап.</p></li>
+      <li><h3><span data-t="sh_p2t">Ответы даже ночью</span></h3><p data-t="sh_p2p">ИИ‑администратор отвечает про размеры, наличие и стоимость доставки по вашим данным. Доступные каналы указаны в дополнении + AI ниже.</p></li>
+      <li><h3><span data-t="sh_p3t">Доставка или самовывоз</span></h3><p data-t="sh_p3p">Покупатель выбирает доставку или самовывоз и получает напоминание «Заказ готов, заберите». В карточке Google — адрес, часы работы и ссылка на каталог.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="ind nz-ex" id="example" data-demo-base="../demo/">
+  <div class="wrap">
+    <div class="in-panel nz-ex-panel">
+      <div class="in-phone"><div class="phone"><div class="notch"></div><div class="screen"><img data-shot="shop" src="../assets/img/shot-shop-ru.webp" width="375" height="750" alt="" loading="lazy"></div></div></div>
+      <div class="in-info">
+        <h2 data-t="sh_exT">Так будет выглядеть ваш магазин</h2>
+        <p class="in-who" data-t="sh_exP">TSIRAN — наш демо-магазин: каталог, цены, корзина и заказ в WhatsApp. Откройте демо или получите пример с вашим названием за 1 день — бесплатно.</p>
+        <div class="in-btns"><a class="btn btn-main" data-demo="shop/" data-t="sh_exBtn" href="https://tsiran.skiyar-templates.workers.dev/ru/" target="_blank" rel="noopener">Открыть демо TSIRAN</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="how nz-how" id="how">
+  <div class="wrap">
+    <div class="how-side">
+      <h2 data-t="hwTitle">Как мы работаем</h2>
+      <p class="lead" data-t="hwSub">От первого сообщения до запуска — около двух недель.</p>
+    </div>
+    <ol class="steps-l">
+          <li><h3><span data-t="s1t">Пишете нам</span><small data-t="s1d">день 0</small></h3><p data-t="s1p">Или отвечаете на наше сообщение.</p></li>
+          <li><h3><span data-t="s2t">Бесплатный пример</span><small data-t="s2d">день 1</small></h3><p data-t="s2p">Демо сайта с названием вашего бизнеса на трёх языках.</p></li>
+          <li><h3><span data-t="s3t">Созвон</span><small data-t="s3d">день 1–2, 15 минут</small></h3><p data-t="s3p">WhatsApp, Telegram или Google Meet. Смотрим пример и считаем, сколько вы теряете на неявках и ночных сообщениях.</p></li>
+          <li><h3><span data-t="s4t">Договор</span><small data-t="s4d">день 2–3</small></h3><p data-t="s4p">Договор на 12 месяцев, счёт на ИП. Подключение по тарифу пакета, 1‑й месяц абонентки бесплатно.</p></li>
+          <li><h3><span data-t="s5t">Запуск</span><small data-t="s5d">7–10 дней</small></h3><p data-t="s5p">Вы присылаете фото, цены и услуги. Остальное делаем мы.</p></li>
+          <li><h3><span data-t="s6t">Сопровождение</span><small data-t="s6d">каждый месяц</small></h3><p data-t="s6p">Отчёт о записях и правки по запросу.</p></li>
+    </ol>
+  </div>
+</section>
+<!-- data-taken: сколько из 5 мест для первых бизнесов занято; поменять и в src/packages.html, и в плашке src/text/hero.js -->
+<section class="nz-price" id="price">
+  <div class="wrap">
+    <h2 data-t="sh_prT">Цена</h2>
+    <p class="lead" data-t="sh_prS">Цена зависит от размера бизнеса. Договор на год; выйти раньше можно, оплатив бесплатный первый месяц.</p>
+    <div class="nz-pr">
+      <div class="nz-pr-main">
+        <p class="nz-pr-name" data-t="sh_prName">Business · Заявки</p>
+        <p class="nz-pr-sum"><b data-t="sh_prSum">30 000 ֏</b> <span data-t="sh_prPer">в месяц</span></p>
+        <ul class="nz-pr-list">
+          <li data-t-html="sh_pr1">Подключение 50 000 ֏ · <b>1‑й месяц бесплатно</b> при договоре на год</li>
+          <li data-t-html="sh_pr2">Оплата за год сразу — 306 000 ֏ (−15%, без бесплатного месяца)</li>
+          <li data-t-html="sh_pr3"><b>Гарантия:</b> меньше 10 заказов за 2 месяца — третий месяц бесплатно</li>
+        </ul>
+        <a class="btn btn-main" target="_blank" rel="noopener" data-wa="sh_waPk" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20Business%20%C2%B7%20%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B8.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20" data-t="sh_prBtn">Хочу этот пакет</a>
+      </div>
+      <div class="nz-pr-side">
+        <p class="nz-lite" data-t-html="sh_lite"><b>Lite — 20 000 ֏ в месяц</b>, подключение 40 000 ֏. Для небольшого магазина: свой сайт-каталог, карточка Google и кнопка заказа в WhatsApp.</p>
+        <p class="nz-ai" data-t-html="sh_ai"><b>+ AI — +20 000 ֏ в месяц</b>, подключение +30 000 ֏: ИИ отвечает клиентам 24/7: в Telegram уже сейчас, в Instagram и WhatsApp — после одобрения Meta; до 500 диалогов в месяц.</p>
+        <p class="nz-calc" data-t-html="sh_calc">Без подписки: Start — 49 000 ֏ разово (одна страница и Google) или сайт в собственность — от 120 000 ֏.</p>
+        <p class="nz-all"><a href="packages.html" data-t="sh_allPk">Все пакеты и цены</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="faq nz-faq" id="faq">
+  <div class="wrap">
+    <h2 data-t="sh_fqT">Частые вопросы</h2>
+    <div>
+      <details><summary data-t="sh_q1">Я уже продаю через Instagram</summary><p data-t="sh_a1">Instagram остаётся. На сайте покупатель видит товары и цены, собирает корзину и отправляет заказ в WhatsApp. Каталог не теряется среди публикаций, а вы получаете собранный заказ.</p></details>
+      <details><summary data-t="sh_q2">Как менять цены и наличие?</summary><p data-t="sh_a2">Присылаете изменения товаров, размеров и цен — обновляем каталог. ИИ отвечает по согласованным с вами данным; условия доставки и самовывоза тоже размещаем на сайте.</p></details>
+      <details><summary data-t="sh_q3">Сколько времени это займёт у меня?</summary><p data-t="sh_a3">Около часа: присылаете фото товаров, цены, наличие и условия доставки — остальное делаем мы. Запуск за 7–10 дней.</p></details>
+      <details><summary data-t="q5">Что, если я захочу уйти?</summary><p data-t="a5">Договор на 12 месяцев. Если выходите раньше — предупредите за 30 дней и оплатите бесплатный первый месяц (20 000 или 30 000 ֏), других штрафов нет. Сайт можно выкупить: 120 000 ֏ минус 10 000 ֏ за каждый месяц подписки. После 12 месяцев сайт ваш бесплатно.</p></details>
+      <details><summary data-t="q8">Кто вы вообще?</summary><p data-t="a8">SKIYAR — индивидуальный предприниматель в Армении, небольшая команда. Примеры работ — на этом сайте, договор и счёт — официально, на ИП.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="contact">
+  <div class="wrap fin-grid">
+    <div>
+      <h2 data-t="fnTitle">Пример вашего сайта может быть готов завтра</h2>
+      <p class="lead" data-t="fnSub">Напишите нам — за день сделаем пример с вашим названием. Пример бесплатный и ни к чему не обязывает.</p>
+      <a class="btn btn-main" target="_blank" rel="noopener" data-wa="sh_wa" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE-%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20" data-t="sh_fnBtn">Написать в WhatsApp</a>
+    </div>
+    <div class="fin-c">
+      <div><small data-t="fnPhone">Телефон и WhatsApp</small><a href="https://wa.me/37498337187" target="_blank" rel="noopener">+374 98 337 187</a></div>
+      <div><small>Email</small><a href="mailto:skiyar.technologies@gmail.com">skiyar.technologies@gmail.com</a></div>
+      <div><small>Telegram</small><a href="https://t.me/SKIYAR_TECH" target="_blank" rel="noopener">@SKIYAR_TECH</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-big" data-t="h1">Ваш онлайн-администратор</p>
+    <div class="foot-cols">
+      <div><small data-t="ftSite">На сайте</small><a href="packages.html" data-t="navPk">Пакеты</a><a href="index.html#biz" data-t="navDemo">Ниши</a><a href="index.html#faq" data-t="navFaq">Вопросы</a></div>
+      <div><small>Instagram · Facebook</small><a href="https://www.instagram.com/skiyar_technologies/" target="_blank" rel="noopener">@skiyar_technologies</a><a href="https://www.facebook.com/profile.php?id=61596531779500" target="_blank" rel="noopener">SKIYAR</a></div>
+    </div>
+    <p class="foot-legal"><span data-t="legal">SKIYAR — ИП Скино Никита Владимирович, ИНН 20453381, Котайк, Армения</span> <a href="../privacy.html" data-t="privacy">Политика конфиденциальности</a></p>
+  </div>
+</footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" data-wa="sh_wa" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE-%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20"><i></i><span data-t="fab">Написать в WhatsApp</span></a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://skiyar-ai-admin.skiyar-templates.workers.dev/web/widget.js" data-tenant="skiyar" data-bottom="74" data-compact defer></script>
+</body>
+</html>

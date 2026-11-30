@@ -37,3 +37,4 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,10.4vw,100px);line-height:.98;l
   .ruzan{position:static;flex:none;margin:0}
 }
 .clock::before{content:attr(data-c)}
+@media (min-width:900px){ #biz .biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }

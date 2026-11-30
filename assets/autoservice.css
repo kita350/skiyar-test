@@ -188,6 +188,7 @@ h1{font-size:clamp(48px,4.4vw,66px)}
 .ruzan{position:static;flex:none;margin:0}
 }
 .clock::before{content:attr(data-c)}
+@media (min-width:900px){ #biz .biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 /* ind */
 .ind{padding:80px 0;border-bottom:1px solid var(--line)}
 .ind h2{margin:0 0 18px;font-weight:800;font-size:clamp(30px,8vw,56px);line-height:1.04;letter-spacing:-.035em}
@@ -242,8 +243,9 @@ h1{font-size:clamp(48px,4.4vw,66px)}
 @media (min-width:600px){ .in-btns{display:flex;flex-wrap:wrap} .in-btns .btn{width:auto} }
 @media (min-width:900px){
 .ind{padding:120px 0}
-.in-tabs{margin:0;padding:0;overflow:visible;flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}
-.in-tabs button{padding:14px 20px}
+.in-tabs{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;margin:0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.in-tabs button{padding:14px 8px}
+.in-tabs b{font-size:15px}
 .in-panel{grid-template-columns:auto minmax(0,1fr);gap:72px;align-items:center;padding:48px 56px 0 56px;overflow:hidden}
 .in-info{max-width:640px}
 .in-phone{align-self:end}
@@ -252,6 +254,7 @@ h1{font-size:clamp(48px,4.4vw,66px)}
 .in-phone .notch{top:10px;width:92px;height:26px}
 .in-info{padding:0 0 48px}
 }
+@media (min-width:1200px){ .in-tabs{display:flex;flex-wrap:nowrap} }
 .in-more{margin:14px 0 0;color:var(--c-c3cad8);font-size:15px}
 .in-more a{color:var(--white);text-underline-offset:3px}
 /* end */
@@ -1193,7 +1196,7 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:899px){ .mkt{margin-top:8px} .mkt a{min-height:44px;padding:0 16px} }
 @media (min-width:900px){ .nav-panel .mkt{margin-left:12px} }
 .fin-c a[href^="mailto:"]{white-space:nowrap}
-@media (max-width:899px){ body:not([data-mk]) .foot{padding-bottom:130px} }
+@media (max-width:899px){ body:not([data-mk]) .foot{padding-bottom:160px} }
 /* motion */
 :root{--mo-ease:cubic-bezier(.2,.8,.2,1.08);--mo-out:cubic-bezier(.16,1,.3,1)}
 .mo .mo-h .mw{display:inline-block;max-width:100%;opacity:0;transform:translateY(.7em) rotate(2deg)}

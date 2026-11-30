@@ -1,0 +1,20 @@
+/* Магазин: пример диалога в телефоне и превью каталога. Только HY/RU/EN. */
+.sh-chat{height:100%;display:flex;flex-direction:column;padding:44px 14px 24px;background:#f3f5f2;color:#19291e;font:500 15px/1.45 var(--font)}
+.sh-chat-head{display:grid;gap:4px;padding:12px 4px 16px;border-bottom:1px solid #d5dfd7}
+.sh-chat-head b{font-size:22px;letter-spacing:.04em}
+.sh-chat-head small{font-size:14px;color:#47634f}
+.sh-chat-body{display:flex;flex-direction:column;gap:14px;padding-top:20px}
+.sh-msg{margin:0;max-width:94%;padding:12px;border-radius:14px;overflow-wrap:anywhere}
+.sh-out{align-self:flex-end;background:#dce8dc}
+.sh-in{align-self:flex-start;background:#fff;border:1px solid #d5dfd7}
+.sh-ready{border-color:#89aa92}
+.sh-chat-note{margin-top:auto;padding-top:16px;font-size:13px;color:#47634f}
+.pv[data-kind="shop"]{background:#203a30;color:#f1f6ef}
+.pv[data-kind="shop"] .pv-kind{color:#d0dfb8}
+.pv[data-kind="shop"] .pv-btn{background:#d0dfb8;color:#203a30}
+.pv[data-kind="shop"] .pv-img{object-fit:cover;object-position:top center}
+.pv[data-kind="shop"] .pv-body{grid-template-columns:minmax(0,1fr) 52%}
+.pv[data-kind="shop"] .pv-name{font-size:clamp(24px,6vw,40px)}
+@media (min-width:900px) and (max-width:1199px){
+  body[data-niche="8"] .nz-how h2{font-size:36px}
+}

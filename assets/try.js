@@ -9,7 +9,7 @@
   var pv = box.querySelector(".pv");
   var link = box.querySelector("#tyOpen");
   var wa = box.querySelector("#tyWa");
-  var K = { salon: ["pvSalon", "pvSalonBtn", "pvSalonNo"], restaurant: ["pvRest", "pvRestBtn", "pvRestNo"], hotel: ["pvHotel", "pvHotelBtn", "pvHotelNo"], auto: ["pvAuto", "pvAutoBtn", "pvAutoNo"], clinic: ["pvClinic", "pvClinicBtn", "pvClinicNo"], courses: ["pvCourses", "pvCoursesBtn", "pvCoursesNo"], realty: ["pvRealty", "pvRealtyBtn", "pvRealtyNo"], repair: ["pvRepair", "pvRepairBtn", "pvRepairNo"] };
+  var K = { hotel: ["pvHotel", "pvHotelBtn", "pvHotelNo"], restaurant: ["pvRest", "pvRestBtn", "pvRestNo"], auto: ["pvAuto", "pvAutoBtn", "pvAutoNo"], clinic: ["pvClinic", "pvClinicBtn", "pvClinicNo"], courses: ["pvCourses", "pvCoursesBtn", "pvCoursesNo"], realty: ["pvRealty", "pvRealtyBtn", "pvRealtyNo"], repair: ["pvRepair", "pvRepairBtn", "pvRepairNo"], salon: ["pvSalon", "pvSalonBtn", "pvSalonNo"], shop: ["pvShop", "pvShopBtn", "pvShopNo"] };
   var kind = "hotel";
 
   function clean(s) { return (s || "").replace(/[\u0000-\u001f\u007f<>{}]/g, "").replace(/\s+/g, " ").trim().slice(0, 60); }
@@ -29,11 +29,14 @@
     pv.querySelector(".pv-btn").textContent = t(k[1]);
     pv.querySelector(".pv-url b").textContent = slug(name) || "yourname";
     // новые ниши — снимок экрана телефона (375 px) их демо, а не обрезка широкой картинки
-    pv.querySelector(".pv-img").src = /^(auto|clinic|courses|realty|repair)$/.test(kind) ? "../assets/img/shot-" + kind + "-" + window.SITE.lang() + ".webp" : base + kind + "/img/hero-800.webp";
+    var imageBase = (document.querySelector('link[rel="stylesheet"][href*="assets/"]') || {}).href;
+    pv.querySelector(".pv-img").src = /^(auto|clinic|courses|realty|repair|shop)$/.test(kind) ? new URL("img/shot-" + kind + "-" + window.SITE.lang() + ".webp", imageBase).href : base + kind + "/img/hero-800.webp";
     var q = new URLSearchParams();
     if (name) q.set("name", name);
     q.set("lang", window.SITE.lang());
-    link.href = base + kind + "/?" + q.toString();
+    var entry = (window.SKIYAR_DEMOS || {})[kind];
+    var address = entry && entry[window.SITE.lang()];
+    link.href = address && /^https?:\/\//i.test(address) ? address : base + kind + "/?" + q.toString();
     wa.href = window.SITE.wa(t("tyWaMsg").split("{n}").join(name || "—").split("{k}").join(t(k[0])));
     var bs = box.querySelectorAll("[data-kind-btn]");
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-checked", String(bs[i].getAttribute("data-kind-btn") === kind));

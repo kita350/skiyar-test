@@ -236,7 +236,16 @@ document.documentElement.classList.add("js");
     els = box.querySelectorAll("img[data-shot]");
     for (i = 0; i < els.length; i++) els[i].src = (box.getAttribute("data-img-base") || "../assets/img/") + "shot-" + els[i].getAttribute("data-shot") + "-" + lang + ".webp";
     els = box.querySelectorAll("[data-demo]");
-    for (i = 0; i < els.length; i++) els[i].href = base + els[i].getAttribute("data-demo") + "?lang=" + lang;
+    for (i = 0; i < els.length; i++) {
+      var demo = els[i].getAttribute("data-demo");
+      var entry = (window.SKIYAR_DEMOS || {})[demo.replace(/\/$/, "")];
+      var address = entry && entry[lang];
+      if (address && /^https?:\/\//i.test(address)) {
+        els[i].href = address;
+        els[i].target = "_blank";
+        els[i].rel = "noopener";
+      } else els[i].href = base + demo + "?lang=" + lang;
+    }
     els = box.querySelectorAll("[data-ask]");
     for (i = 0; i < els.length; i++) els[i].href = window.SITE.wa(t("inAskMsg").split("{v}").join("Online · " + t(els[i].getAttribute("data-ask"))));
     els = box.querySelectorAll("[data-list]");

@@ -2,6 +2,10 @@
 (function () {
   var X = {
     hy: {
+      tyKShop: "Խանութ",
+      pvShop: "Խանութ",
+      pvShopBtn: "Դիտել կատալոգը",
+      pvShopNo: "Ձեր խանութը",
       tyTitle: "Կուղարկենք ձեր բիզնեսի կայքը",
       tySub: "Գրեք ԴԵՄՈ և բիզնեսի անունը, և կուղարկենք, թե ինչպես կերևա ձեր բիզնեսի կայքը։ Անվճար, մինչև պայմանագիրը։",
       tyName: "Բիզնեսի անունը", tyPh: "Օրինակ՝ Velour Lodge",
@@ -15,6 +19,10 @@
       pvSalonNo: "Ձեր սրահը", pvRestNo: "Ձեր ռեստորանը", pvHotelNo: "Ձեր հյուրատունը"
     },
     ru: {
+      tyKShop: "Магазин",
+      pvShop: "Магазин",
+      pvShopBtn: "Смотреть каталог",
+      pvShopNo: "Ваш магазин",
       tyTitle: "Пришлём сайт вашего бизнеса",
       tySub: "Напишите ДЕМО и название — пришлём, как будет выглядеть сайт вашего бизнеса. Бесплатно и до договора.",
       tyName: "Название бизнеса", tyPh: "Например, Velour Lodge",
@@ -28,6 +36,10 @@
       pvSalonNo: "Ваш салон", pvRestNo: "Ваш ресторан", pvHotelNo: "Ваша гостиница"
     },
     en: {
+      tyKShop: "Shop",
+      pvShop: "Shop",
+      pvShopBtn: "See the catalogue",
+      pvShopNo: "Your shop",
       tyTitle: "We’ll send you your business’s site",
       tySub: "Send DEMO and your business name, and we’ll show you how your site will look. Free, before any contract.",
       tyName: "Business name", tyPh: "For example, Velour Lodge",
