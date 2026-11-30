@@ -1186,3 +1186,10 @@ h1,h2,h3{text-wrap:balance}
 @media (min-width:900px){ [data-lang="hy"] .nz-hero h1{font-size:clamp(32px,3.3vw,50px)!important} }
 .pkt:not(.pkt-on) .pl-s{order:3}
 .pkt:not(.pkt-on) .pkt-a{order:4}
+.mkt{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--card);border:1px solid var(--line-2)}
+.mkt a{display:inline-grid;place-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--ink-2);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.mkt a[aria-current]{background:var(--white);color:var(--night)}
+@media (hover:hover){ .mkt a:not([aria-current]):hover{color:var(--white)} }
+@media (max-width:899px){ .mkt{margin-top:8px} .mkt a{min-height:44px;padding:0 16px} }
+@media (min-width:900px){ .nav-panel .mkt{margin-left:12px} }
+.fin-c a[href^="mailto:"]{white-space:nowrap}

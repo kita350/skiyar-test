@@ -1,6 +1,7 @@
 /* Тексты первого экрана (черновики A и B). HY — на проверку Ани. */
 window.T = {
   hy: {
+    mktAria: "Երկիր", mktAm: "Հայաստան", mktRu: "Ռուսաստան",
     dmHint: "Գրում եք անունը՝ հաջորդ օրը ուղարկում ենք հղումը։ Չհավանեք՝ ոչինչ չեք վճարում։",
     lpAria: "Օրինակ. հյուրը գրում է 23:47-ին և ինքն է ամրագրում", lpMsg: "Բարև ձեզ, դեկտեմբերի 12–14-ը երկտեղանոց սենյակ կա՞։", lpAuto: "Ավտոպատասխան · 23:47", lpAutoT: "Հիմա չենք կարող պատասխանել, բայց ազատ օրերը կարող եք տեսնել այստեղ", lpBtn: "Ամրագրել սենյակ", lpOk: "Ամրագրված է՝ դեկտեմբերի 12–14, երկտեղանոց սենյակ", lpToastT: "Հիշեցումն ուղարկված է", lpToastS: "Դեկտեմբերի 11, Աննան պատասխանեց՝ «Կգանք»",
     _title: "SKIYAR — առցանց ադմինիստրատոր բիզնեսի համար",
@@ -20,6 +21,7 @@ window.T = {
     bNote: "Սրահը փակ է։ Գրանցումը՝ ոչ։"
   },
   ru: {
+    mktAria: "Страна", mktAm: "Армения", mktRu: "Россия",
     dmHint: "Пишете название — на следующий день присылаем ссылку. Не понравится — ничего не платите.",
     lpAria: "Пример: гость пишет в 23:47 и бронирует сам", lpMsg: "Здравствуйте, есть номер на двоих с 12 по 14 декабря?", lpAuto: "Автоответ · 23:47", lpAutoT: "Сейчас не можем ответить, но свободные даты видно здесь", lpBtn: "Забронировать номер", lpOk: "Бронь: 12–14 декабря, номер на двоих", lpToastT: "Напоминание отправлено", lpToastS: "11 декабря, Анна ответила «Приедем»",
     _title: "SKIYAR — онлайн-администратор для бизнеса",
@@ -39,6 +41,7 @@ window.T = {
     bNote: "Салон закрыт. Запись — нет."
   },
   en: {
+    mktAria: "Country", mktAm: "Armenia", mktRu: "Russia",
     dmHint: "Send us the name — we send the link the next day. Don’t like it — you pay nothing.",
     lpAria: "Example: a guest writes at 23:47 and books by themselves", lpMsg: "Hello, any room for two from 12 to 14 December?", lpAuto: "Auto-reply · 23:47", lpAutoT: "We can’t reply right now, but you can see free dates here", lpBtn: "Book a room", lpOk: "Booked: 12–14 December, room for two", lpToastT: "Reminder sent", lpToastS: "11 December, Anna replied “We’re coming”",
     _title: "SKIYAR — an online front desk for your business",

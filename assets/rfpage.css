@@ -1,0 +1,103 @@
+/* Российская версия /rf/ (ТЗ ч.10): переписка в стиле Telegram, блок «Сейчас вы собираете сами», демо-бот, для кого, что получаете.
+   Тёмная система SKIYAR, не бежевый. Без свечений и градиентов. Собирается в assets/rf.css (tools/build.mjs) — править здесь. */
+:root{--tg:#2aabee;--tg-ink:#0f5f8a;--tg-bg:#dbe6cf;--tg-out:#e3fbcc}
+
+/* первый экран: Telegram вместо мессенджера с зелёной галочкой */
+.rf-live .lv-screen{background:var(--tg-bg)}
+.rf-live .lv-hd{background:#fff;border-bottom-color:#e3e7ec}
+.rf-live .lv-av{background:var(--tg);color:#fff;font:700 15px/1 var(--font)}
+.rf-live .lv-hd small{color:var(--tg)}
+.rf-live .lv-out{background:var(--tg-out);color:#10151b}
+.rf-live .lv-in{background:#fff;color:#10151b}
+.rf-live .lv-lbl{color:var(--tg-ink)}
+.rf-live .lv-btn{background:var(--tg);color:#fff}
+.rf-live .lv-ok{background:#fff;color:#10151b}
+.rf-live .lv-ok i{background:var(--tg)}
+.rf-live .lv-ok i::after{border-color:#fff}
+body[data-mk="rf"] .live .lv-av,body[data-mk="rf"] .live .lv-prof-av{background:var(--tg)!important;color:#fff!important;font-family:var(--font)!important;font-weight:700!important}
+body[data-mk="rf"] .live .lv-toast .lv-wa{background:var(--tg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M20.7 4.3 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.7 5.4c.2.6.4.8.8.8s.6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.1c.3-1.2-.4-1.8-1.4-1.4zM8.6 13.7l9.6-6.1c.5-.3.9-.1.5.2l-7.8 7.1-.3 3.3z'/%3E%3C/svg%3E") center/16px no-repeat!important}
+
+/* общие отступы новых секций */
+.rf-cmp,.rf-bot,.rf-for,.rf-get{padding:44px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){ .rf-cmp,.rf-bot,.rf-for,.rf-get{padding:96px 0} }
+.rf-cmp h2,.rf-bot h2,.rf-for h2,.rf-get h2{margin:0;font-weight:800;font-size:clamp(28px,5vw,48px);line-height:1.06;letter-spacing:-.035em;max-width:18em}
+.rf-cmp .lead,.rf-bot .lead,.rf-for .lead{margin:14px 0 24px;max-width:38em;color:var(--ink-2);font-size:17px;line-height:1.5}
+.rf-note{margin:16px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.45}
+
+/* «Сейчас вы собираете сами» — бенто: большая плитка SKIYAR и 4 плитки «сами» */
+.rf-cmp-grid{display:grid;gap:10px}
+@media (min-width:900px){ .rf-cmp-grid{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:12px} .rf-cmp-us{grid-row:span 2} }
+.rf-cmp-us,.rf-cmp-it{border-radius:18px;padding:22px 20px;border:1px solid var(--line);background:var(--card)}
+.rf-cmp-us{border-color:var(--blue);display:flex;flex-direction:column;gap:12px}
+.rf-cmp-us h3{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.rf-cmp-us p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.5}
+.rf-tag{align-self:flex-start;padding:5px 10px;border-radius:8px;background:var(--blue);color:var(--night);font-weight:800;font-size:13px}
+.rf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding:0;list-style:none}
+.rf-chips li{padding:8px 12px;border-radius:10px;background:var(--card-2);border:1px solid var(--line-2);font-weight:700;font-size:14px}
+.rf-cmp-it b{display:block;font-size:17px;line-height:1.25;color:var(--ink-2)}
+.rf-cmp-it p{margin:8px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.45}
+.rf-cmp-sum{margin:20px 0 0;font-size:clamp(18px,2vw,22px);line-height:1.35;color:var(--ink-2)}
+.rf-cmp-sum b{color:var(--white)}
+
+/* демо-бот: шаги + окно Telegram */
+.rf-bot-grid{display:grid;gap:28px;align-items:center}
+@media (min-width:900px){ .rf-bot-grid{grid-template-columns:1.1fr .9fr;gap:56px} }
+.rf-steps{margin:0 0 24px;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.rf-steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;font-size:16px;line-height:1.4}
+.rf-steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--line-2);font-weight:800;font-size:14px;color:var(--sky)}
+.rf-tg{max-width:380px;width:100%;justify-self:center;border-radius:24px;overflow:hidden;background:var(--tg-bg);border:1px solid var(--line-2);color:#10151b;font-size:14px}
+.rf-tg-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border-bottom:1px solid #e3e7ec}
+.rf-tg-hd .lv-av{width:36px;height:36px;border-radius:50%;background:var(--tg);color:#fff;display:grid;place-items:center;font:700 15px/1 var(--font)}
+.rf-tg-hd b{display:block;font-size:14.5px}
+.rf-tg-hd small{color:var(--tg);font-size:12.5px}
+.rf-tg-body{display:flex;flex-direction:column;gap:8px;padding:14px}
+.rf-b{max-width:82%;padding:9px 12px;border-radius:14px;line-height:1.4}
+.rf-in{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.rf-out{align-self:flex-end;background:var(--tg-out);border-bottom-right-radius:4px}
+.rf-kb{display:flex;flex-wrap:wrap;gap:6px;max-width:82%}
+.rf-kb span{padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.75);color:var(--tg-ink);font-weight:700;font-size:13px}
+.rf-done{border-left:3px solid var(--tg)}
+
+/* для кого: 8 плиток без ссылок */
+.rf-for-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+@media (min-width:900px){ .rf-for-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} }
+.rf-for-grid li{display:grid;gap:6px;align-content:start;min-height:104px;padding:18px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.rf-for-grid b{font-size:16px;line-height:1.25;font-weight:800}
+@media (max-width:380px){ .rf-for-grid li{padding:16px 12px} .rf-for-grid b{font-size:14.5px} .rf-for-grid span{font-size:13px} }
+.rf-for-grid span{font-size:14px;line-height:1.4;color:var(--ink-2)}
+
+/* что вы получаете */
+.rf-get-grid{display:grid;gap:10px;margin-top:24px}
+@media (min-width:700px){ .rf-get-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1000px){ .rf-get-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} }
+.rf-get-grid article{padding:22px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.rf-get-grid h3{margin:0 0 8px;font-size:18px;line-height:1.25;font-weight:800}
+.rf-get-grid p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.5}
+
+/* цены: переключатель оплаты справа от заголовка; 6 карточек — «Только ИИ» на всю ширину внизу */
+#packages .pk-head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.rf-plain{font-size:13.5px;line-height:1.45}
+@media (min-width:900px){
+  body[data-mk="rf"] .pkt-on .pl-p{margin-top:24px!important}
+  body[data-mk="rf"] .pkb-grid .pkt-ao{grid-column:1/3!important;grid-row:3!important}
+  body[data-mk="rf"] .pkb-grid .pkt-gar{grid-column:3/5!important;grid-row:3!important}
+}
+.pkt-gar h3{margin:0 0 8px}
+.pkt-gar p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.5}
+
+/* место под виджет ИИ-чата (правый нижний угол): последние кнопки не прячутся под ним */
+body[data-mk="rf"] .foot{padding-bottom:96px}
+
+/* «Как мы работаем»: заголовок в 2 строки, не налезает на шаги */
+@media (min-width:900px){ body[data-mk="rf"] .how-side h2{max-width:7.5ch} }
+/* шапка /rf/: переключатель рынка справа, как на армянских страницах */
+@media (min-width:900px){ body[data-mk="rf"] .nav-panel .mkt{margin-left:auto} }
+
+/* телефон: карточки цен в один столбец, почта не рвётся, заголовки секций мельче */
+@media (max-width:430px){ body[data-mk="rf"] .pkb-grid > .pkt{grid-column:1/-1!important} }
+@media (max-width:899px){ body[data-mk="rf"] .pkb-grid .pkt-gar{grid-column:1/-1!important} }
+body[data-mk="rf"] .fin-c a[href^="mailto:"]{white-space:nowrap}
+@media (max-width:430px){ body[data-mk="rf"] .pkb-grid > .pkt{min-height:0!important} }
+
+.rf-gar{margin:12px 0 0}
+.rf-gar li{font-size:14px}

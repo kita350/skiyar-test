@@ -4,6 +4,7 @@
   "use strict";
   var box = document.getElementById("packages");
   if (!box) return;
+  var CUR = document.body.getAttribute("data-cur") || "֏";
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function num(s) { return +String(s).replace(/\D/g, ""); }
   function fmt(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
@@ -27,16 +28,16 @@
       els[i].querySelector("[data-per]").textContent = t(y ? "pkPerY" : "pkPerM");
     }
     els = box.querySelectorAll(".pl-eq[data-eq]");
-    for (i = 0; i < els.length; i++) els[i].textContent = y ? t("pkEqM").split("{x}").join(fmt(num(els[i].getAttribute("data-eq")) / 12) + " ֏") : "";
+    for (i = 0; i < els.length; i++) els[i].textContent = y ? t("pkEqM").split("{x}").join(fmt(num(els[i].getAttribute("data-eq")) / 12) + " " + CUR) : "";
     els = box.querySelectorAll(".pl-s[data-setup]");
-    for (i = 0; i < els.length; i++) els[i].textContent = t(els[i].hasAttribute("data-free") ? "pkSetupFree" : "pkSetup").split("{x}").join(els[i].getAttribute("data-setup") + " ֏");
+    for (i = 0; i < els.length; i++) els[i].textContent = t(els[i].hasAttribute("data-free") ? "pkSetupFree" : "pkSetup").split("{x}").join(els[i].getAttribute("data-setup").replace(/ /g, "\u00a0") + " " + CUR);
     els = box.querySelectorAll("[data-bill] [role=radio], .bill [role=radio]");
     for (i = 0; i < els.length; i++) els[i].setAttribute("aria-checked", String(els[i].getAttribute("data-bill") === (y ? "y" : "m")));
     els = box.querySelectorAll("[data-first]");
     for (i = 0; i < els.length; i++) {
       var f = els[i].getAttribute("data-first").split(",").map(Number);
       var total = (y ? f[1] : f[0] * 11) + f[2]; // 1-й месяц бесплатно при договоре на год (packages.md, 26.11)
-      els[i].textContent = t("pkTerm") + ", " + t("pkFirst").split("{x}").join(fmt(total) + "\u00a0֏");
+      els[i].textContent = t("pkTerm") + ", " + t("pkFirst").split("{x}").join(fmt(total) + "\u00a0" + CUR);
     }
     var taken = +box.getAttribute("data-taken");
     var left = box.querySelector("#pkLeft"); if (left) left.textContent = t("pLeft").split("{n}").join(5 - taken);
