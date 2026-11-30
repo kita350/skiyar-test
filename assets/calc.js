@@ -5,7 +5,7 @@
   "use strict";
   var box = document.getElementById("calc");
   if (!box) return;
-  var PRICE = 30000, WEEKS = 4.3;
+  var PRICE = +box.getAttribute("data-price") || 30000, WEEKS = 4.3, CUR = document.body.getAttribute("data-cur") || "֏"; // /rf/: data-price="5900", data-cur="â½"
   var $ = function (s) { return box.querySelector(s); };
   var b = $("#caB"), n = $("#caN"), c = $("#caC");
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,7 +30,7 @@
   }
   // сумма потерь считается плавно (как число визитов), Гор подпрыгивает, когда ползунок отпущен
   var lossShown = 0, lossRaf = 0, lastK = "";
-  function lossText(v) { $("#caLoss").textContent = window.SITE.t("caLoss").split("{x}").join(fmt(v) + " ֏"); }
+  function lossText(v) { $("#caLoss").textContent = window.SITE.t("caLoss").split("{x}").join(fmt(v) + " " + CUR); }
   function tweenLoss(to) {
     cancelAnimationFrame(lossRaf);
     if (still) { lossShown = to; lossText(to); say(); return; }
@@ -51,14 +51,14 @@
     var t = window.SITE.t, lang = window.SITE.lang();
     if (+n.value > +b.value) n.value = b.value;
     var B = +b.value, N = +n.value, C = +c.value;
-    $("#caBv").textContent = B; $("#caNv").textContent = N; $("#caCv").textContent = fmt(C) + " ֏";
+    $("#caBv").textContent = B; $("#caNv").textContent = N; $("#caCv").textContent = fmt(C) + " " + CUR;
     var loss = N * C * WEEKS, k = Math.ceil(PRICE / C), p = B ? Math.round(N / B * 100) : 0;
     lastK = k; window.SKIYAR_LOSS = { loss: loss, price: PRICE };
     animate(k);
     $("#caUnit").textContent = unit(k, lang);
     tweenLoss(loss);
     document.dispatchEvent(new CustomEvent("calc:loss", { detail: { loss: loss, price: PRICE } }));
-    $("#caFormula").textContent = t("caFormula").split("{n}").join(N).split("{c}").join(fmt(C) + " ֏").split("{p}").join(p);
+    $("#caFormula").textContent = t("caFormula").split("{n}").join(N).split("{c}").join(fmt(C) + " " + CUR).split("{p}").join(p);
     var msg = !N ? t("caZero") : (N / B < 0.03 ? t("caLow").split("{p}").join(p) : "");
     $("#caMsg").textContent = msg; $("#caMsg").hidden = !msg;
     box.classList.toggle("ca-quiet", !N || N / B < 0.03);

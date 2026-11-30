@@ -643,3 +643,88 @@ document.documentElement.classList.add("js");
   function start() { var els = document.querySelectorAll(SEL); for (var i = 0; i < els.length; i++) io.observe(els[i]); }
   if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1200 }); else setTimeout(start, 300);
 })();
+
+;
+/* Моушн сайта SKIYAR (ТЗ ч.12, docs/site-tz/2026-11-30-site-rf-motion-k.md). Без библиотек, только transform/opacity.
+   Всё срабатывает один раз, когда блок появляется на экране. prefers-reduced-motion или нет IntersectionObserver —
+   ничего не прячем и не двигаем. Без JS всё видно сразу (классы ставит только этот файл).
+   1) заголовки h2 секций — по словам;  2) [data-count], .pl-x, .rep-r b — цифры докручиваются;
+   3) [data-seq] — дети появляются по очереди, перед [data-typing] — «печатает…»;  4) [data-in] — класс .in при появлении. */
+(function () {
+  "use strict";
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) return;
+  var root = document.documentElement;
+  root.classList.add("mo");
+
+  // 1. заголовки по словам: оборачиваем слова (по обычным пробелам — склейки через неразрывный пробел остаются целыми)
+  function splitWords(h) {
+    var i = 0, walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) if (n.data.trim()) nodes.push(n);
+    nodes.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.data.split(/( +)/).forEach(function (part) {
+        if (!part) return;
+        if (/^ +$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var s = document.createElement("span"); s.className = "mw"; s.style.setProperty("--i", i++); s.textContent = part; frag.appendChild(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    h.classList.add("mo-h");
+  }
+
+  // 2. цифры: «60 180» → от 0 до значения, формат с неразрывными пробелами сохраняется
+  function fmt(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function count(el) {
+    var txt = el.textContent, m = txt.match(/\d[\d\s ]*/);
+    if (!m) return;
+    var to = +m[0].replace(/\D/g, ""), pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length), t0 = performance.now(), dur = 800;
+    if (!to) return;
+    el.style.fontVariantNumeric = "tabular-nums";
+    (function step(t) {
+      // если значение поменял другой скрипт (переключатель «За год») — не мешаем
+      if (el.textContent !== el._mo && el._mo !== undefined) return;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = el._mo = pre + fmt(to * e) + post;
+      if (p < 1) requestAnimationFrame(step); else { el.textContent = txt; el._mo = undefined; }
+    })(t0);
+  }
+
+  // 3. переписки: дети [data-seq] по очереди; перед ребёнком с data-typing — точки «печатает»
+  function seq(box) {
+    var kids = [].slice.call(box.children), d = 150, gap = +box.getAttribute("data-seq") || 420;
+    kids.forEach(function (k) {
+      if (k.hasAttribute("data-typing")) {
+        var dots = document.createElement("div"); dots.className = "mo-typing"; dots.innerHTML = "<i></i><i></i><i></i>";
+        var at = d; setTimeout(function () { box.insertBefore(dots, k); }, at);
+        d += 650; setTimeout(function () { if (dots.parentNode) dots.parentNode.removeChild(dots); }, d);
+      }
+      var a = d; setTimeout(function () { k.classList.add("on"); }, a); d += gap;
+    });
+  }
+
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; io.unobserve(el);
+      if (el.classList.contains("mo-h")) el.classList.add("in");
+      if (el.hasAttribute("data-seq")) seq(el);
+      if (el._moCount) count(el);
+      if (el.hasAttribute("data-in")) el.classList.add("in");
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+
+  var ioH = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; ioH.unobserve(el); el.classList.add("in");
+    });
+  }, { rootMargin: "0px 0px -4% 0px", threshold: 0 });
+
+  function boot() {
+    document.querySelectorAll("main section h2").forEach(function (h) { if (!h.closest(".hero")) { splitWords(h); ioH.observe(h); } });
+    document.querySelectorAll("[data-count], .pl-x, .rep-r b").forEach(function (el) { el._moCount = true; io.observe(el); });
+    document.querySelectorAll("[data-seq], [data-in]").forEach(function (el) { el.classList.add("mo-pre"); io.observe(el); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();

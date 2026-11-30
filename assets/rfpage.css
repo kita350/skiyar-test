@@ -101,3 +101,77 @@ body[data-mk="rf"] .fin-c a[href^="mailto:"]{white-space:nowrap}
 
 .rf-gar{margin:12px 0 0}
 .rf-gar li{font-size:14px}
+
+/* ===== ТЗ ч.12: новые блоки /rf/ ===== */
+/* что вы получаете — раскладка бенто (12 колонок на компьютере) */
+@media (min-width:900px){
+  .rf-bento .bn-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .rf-bento .t-map{grid-column:1/8;grid-row:1/3;display:flex;flex-direction:column;gap:22px}
+  .rf-bento .t-day{grid-column:8/13;grid-row:1}
+  .rf-bento .t-rem{grid-column:8/13;grid-row:2}
+  .rf-bento .t-rep{grid-column:1/8;grid-row:3}
+  .rf-bento .t-noti{grid-column:8/13;grid-row:3/5}
+  .rf-bento .t-own{grid-column:1/8;grid-row:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+  .rf-bento .t-own .url{margin:0}
+}
+.rf-bento .tile h3{margin-top:0}
+/* карта: светлый фрагмент с дорогами, метка и карточка с кнопкой записи */
+.ymap{position:relative;height:280px;border-radius:16px;overflow:hidden;background:#eceee6;color:#10151b}
+.ymap-bg{position:absolute;inset:0}
+.ymap-bg i{position:absolute;background:#fff;border-radius:6px}
+.ymap-bg .r1{left:-10%;right:-10%;top:38%;height:14px;transform:rotate(-8deg)}
+.ymap-bg .r2{top:-10%;bottom:-10%;left:58%;width:12px;transform:rotate(14deg)}
+.ymap-bg .r3{left:-10%;right:40%;top:72%;height:9px;background:#f6e7a8;transform:rotate(4deg)}
+.ymap-bg .pin{position:absolute;left:52%;top:24%;width:26px;height:26px;border-radius:50% 50% 50% 0;background:#e5484d;transform:rotate(-45deg);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.ymap-bg .pin::after{content:"";position:absolute;left:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#fff}
+.ymap-card{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
+.ymap-card b{font-size:16px}
+.ymap-card small{grid-column:1;color:#5b6470;font-size:13px}
+.ymap-st{grid-column:1;font-size:13px;font-weight:700;color:#10151b}
+.ymap-btn{grid-column:2;grid-row:1/4;padding:10px 14px;border-radius:10px;background:var(--tg);color:#fff;font-weight:800;font-size:14px}
+.mo .ymap.mo-pre .pin{opacity:0;transform:rotate(-45deg) translate(0,-18px)}
+.mo .ymap.mo-pre .ymap-card{opacity:0;transform:translateY(16px)}
+.mo .ymap.in .pin{opacity:1;transform:rotate(-45deg);transition:opacity .3s,transform .55s var(--mo-ease)}
+.mo .ymap.in .ymap-card{opacity:1;transform:none;transition:opacity .4s .35s,transform .55s .35s var(--mo-ease)}
+/* напоминание и уведомления — в цветах Telegram */
+.rf-rem .av{background:var(--tg)!important;color:#fff!important;font-family:var(--font)!important;font-weight:700}
+.noti{display:grid;gap:10px;margin:0 0 22px}
+.nt-i{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card-2);border:1px solid var(--line-2)}
+.nt-i i{width:34px;height:34px;border-radius:10px;background:var(--tg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M20.7 4.3 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.7 5.4c.2.6.4.8.8.8s.6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.1c.3-1.2-.4-1.8-1.4-1.4zM8.6 13.7l9.6-6.1c.5-.3.9-.1.5.2l-7.8 7.1-.3 3.3z'/%3E%3C/svg%3E") center/18px no-repeat}
+.nt-i b{display:block;font-size:14.5px}
+.nt-i small{color:var(--ink-2);font-size:13px}
+
+/* «Под вашу отрасль»: переписка в 3D-телефоне */
+.rf-scr{display:flex;flex-direction:column;background:var(--tg-bg)!important;color:#10151b;font-size:13px;text-align:left}
+.rf-scr .sb{flex:none}
+.rf-scr .rf-tg-hd{padding:10px 12px}
+.rf-scr .rf-tg-body{flex:1;justify-content:flex-start;padding:12px;gap:7px}
+.rf-scr .rf-b{font-size:13.5px;padding:8px 10px}
+.rf-scr .rf-kb span{font-size:13px;padding:6px 10px}
+.in-phone .rf-scr .lv-av{width:32px;height:32px;font-size:14px}
+
+/* история: экраны мессенджера — Telegram */
+body[data-mk="rf"] .story .av{background:var(--tg)!important;color:#fff!important}
+body[data-mk="rf"] .story .wa-h{background:#fff}
+body[data-mk="rf"] .story .wa-body,body[data-mk="rf"] .story .ch-body{background:var(--tg-bg)}
+body[data-mk="rf"] .story .bub.mine,body[data-mk="rf"] .story .bub.out{background:var(--tg-out);color:#10151b}
+body[data-mk="rf"] .story .bub-btn,body[data-mk="rf"] .story .bk-btn{background:var(--tg);color:#fff}
+
+/* сцена «4 сервиса → 1 подписка» */
+.mo .rf-cmp-grid.mo-pre .rf-cmp-it{opacity:1;transform:none}
+.mo .rf-cmp-grid.in .rf-cmp-it{opacity:.62;transform:translateX(-14px) scale(.97);transition:opacity .6s var(--mo-out),transform .7s var(--mo-ease);transition-delay:calc(.5s + var(--k,0) * 120ms)}
+.rf-cmp-grid .rf-cmp-it:nth-child(2){--k:0}.rf-cmp-grid .rf-cmp-it:nth-child(3){--k:1}.rf-cmp-grid .rf-cmp-it:nth-child(4){--k:2}.rf-cmp-grid .rf-cmp-it:nth-child(5){--k:3}
+.mo .rf-cmp-grid.in .rf-cmp-us{transform:scale(1.015);transition:transform .7s var(--mo-ease) 1s}
+@media (max-width:899px){ .mo .rf-cmp-grid.in .rf-cmp-it{transform:translateY(-6px) scale(.98)} }
+
+/* форма «Пришлём пример» */
+.rf-form{display:grid;gap:12px;margin-top:22px;max-width:520px}
+.rf-form label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.rf-form input,.rf-form select{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--white);font:500 16px/1.2 var(--font)}
+.rf-form input:focus,.rf-form select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.rf-form .btn{justify-self:start}
+.rf-form-hint{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.45}
+.rf-form-hint.on{color:var(--sky)}
+.rf-form-alt{margin:0;font-size:14px}
+.rf-form-alt a{color:var(--sky)}
+@media (min-width:900px){ .rf-bento .t-map .ymap{flex:1;min-height:300px} }

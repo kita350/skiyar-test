@@ -316,7 +316,7 @@ document.documentElement.classList.add("js");
   "use strict";
   var box = document.getElementById("calc");
   if (!box) return;
-  var PRICE = 30000, WEEKS = 4.3;
+  var PRICE = +box.getAttribute("data-price") || 30000, WEEKS = 4.3, CUR = document.body.getAttribute("data-cur") || "֏"; // /rf/: data-price="5900", data-cur="â½"
   var $ = function (s) { return box.querySelector(s); };
   var b = $("#caB"), n = $("#caN"), c = $("#caC");
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -341,7 +341,7 @@ document.documentElement.classList.add("js");
   }
   // сумма потерь считается плавно (как число визитов), Гор подпрыгивает, когда ползунок отпущен
   var lossShown = 0, lossRaf = 0, lastK = "";
-  function lossText(v) { $("#caLoss").textContent = window.SITE.t("caLoss").split("{x}").join(fmt(v) + " ֏"); }
+  function lossText(v) { $("#caLoss").textContent = window.SITE.t("caLoss").split("{x}").join(fmt(v) + " " + CUR); }
   function tweenLoss(to) {
     cancelAnimationFrame(lossRaf);
     if (still) { lossShown = to; lossText(to); say(); return; }
@@ -362,14 +362,14 @@ document.documentElement.classList.add("js");
     var t = window.SITE.t, lang = window.SITE.lang();
     if (+n.value > +b.value) n.value = b.value;
     var B = +b.value, N = +n.value, C = +c.value;
-    $("#caBv").textContent = B; $("#caNv").textContent = N; $("#caCv").textContent = fmt(C) + " ֏";
+    $("#caBv").textContent = B; $("#caNv").textContent = N; $("#caCv").textContent = fmt(C) + " " + CUR;
     var loss = N * C * WEEKS, k = Math.ceil(PRICE / C), p = B ? Math.round(N / B * 100) : 0;
     lastK = k; window.SKIYAR_LOSS = { loss: loss, price: PRICE };
     animate(k);
     $("#caUnit").textContent = unit(k, lang);
     tweenLoss(loss);
     document.dispatchEvent(new CustomEvent("calc:loss", { detail: { loss: loss, price: PRICE } }));
-    $("#caFormula").textContent = t("caFormula").split("{n}").join(N).split("{c}").join(fmt(C) + " ֏").split("{p}").join(p);
+    $("#caFormula").textContent = t("caFormula").split("{n}").join(N).split("{c}").join(fmt(C) + " " + CUR).split("{p}").join(p);
     var msg = !N ? t("caZero") : (N / B < 0.03 ? t("caLow").split("{p}").join(p) : "");
     $("#caMsg").textContent = msg; $("#caMsg").hidden = !msg;
     box.classList.toggle("ca-quiet", !N || N / B < 0.03);
@@ -1054,4 +1054,89 @@ document.documentElement.classList.add("js");
   }, { rootMargin: "0px 0px -8% 0px" });
   function start() { var els = document.querySelectorAll(SEL); for (var i = 0; i < els.length; i++) io.observe(els[i]); }
   if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1200 }); else setTimeout(start, 300);
+})();
+
+;
+/* Моушн сайта SKIYAR (ТЗ ч.12, docs/site-tz/2026-11-30-site-rf-motion-k.md). Без библиотек, только transform/opacity.
+   Всё срабатывает один раз, когда блок появляется на экране. prefers-reduced-motion или нет IntersectionObserver —
+   ничего не прячем и не двигаем. Без JS всё видно сразу (классы ставит только этот файл).
+   1) заголовки h2 секций — по словам;  2) [data-count], .pl-x, .rep-r b — цифры докручиваются;
+   3) [data-seq] — дети появляются по очереди, перед [data-typing] — «печатает…»;  4) [data-in] — класс .in при появлении. */
+(function () {
+  "use strict";
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) return;
+  var root = document.documentElement;
+  root.classList.add("mo");
+
+  // 1. заголовки по словам: оборачиваем слова (по обычным пробелам — склейки через неразрывный пробел остаются целыми)
+  function splitWords(h) {
+    var i = 0, walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) if (n.data.trim()) nodes.push(n);
+    nodes.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.data.split(/( +)/).forEach(function (part) {
+        if (!part) return;
+        if (/^ +$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var s = document.createElement("span"); s.className = "mw"; s.style.setProperty("--i", i++); s.textContent = part; frag.appendChild(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    h.classList.add("mo-h");
+  }
+
+  // 2. цифры: «60 180» → от 0 до значения, формат с неразрывными пробелами сохраняется
+  function fmt(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function count(el) {
+    var txt = el.textContent, m = txt.match(/\d[\d\s ]*/);
+    if (!m) return;
+    var to = +m[0].replace(/\D/g, ""), pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length), t0 = performance.now(), dur = 800;
+    if (!to) return;
+    el.style.fontVariantNumeric = "tabular-nums";
+    (function step(t) {
+      // если значение поменял другой скрипт (переключатель «За год») — не мешаем
+      if (el.textContent !== el._mo && el._mo !== undefined) return;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = el._mo = pre + fmt(to * e) + post;
+      if (p < 1) requestAnimationFrame(step); else { el.textContent = txt; el._mo = undefined; }
+    })(t0);
+  }
+
+  // 3. переписки: дети [data-seq] по очереди; перед ребёнком с data-typing — точки «печатает»
+  function seq(box) {
+    var kids = [].slice.call(box.children), d = 150, gap = +box.getAttribute("data-seq") || 420;
+    kids.forEach(function (k) {
+      if (k.hasAttribute("data-typing")) {
+        var dots = document.createElement("div"); dots.className = "mo-typing"; dots.innerHTML = "<i></i><i></i><i></i>";
+        var at = d; setTimeout(function () { box.insertBefore(dots, k); }, at);
+        d += 650; setTimeout(function () { if (dots.parentNode) dots.parentNode.removeChild(dots); }, d);
+      }
+      var a = d; setTimeout(function () { k.classList.add("on"); }, a); d += gap;
+    });
+  }
+
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; io.unobserve(el);
+      if (el.classList.contains("mo-h")) el.classList.add("in");
+      if (el.hasAttribute("data-seq")) seq(el);
+      if (el._moCount) count(el);
+      if (el.hasAttribute("data-in")) el.classList.add("in");
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+
+  var ioH = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; ioH.unobserve(el); el.classList.add("in");
+    });
+  }, { rootMargin: "0px 0px -4% 0px", threshold: 0 });
+
+  function boot() {
+    document.querySelectorAll("main section h2").forEach(function (h) { if (!h.closest(".hero")) { splitWords(h); ioH.observe(h); } });
+    document.querySelectorAll("[data-count], .pl-x, .rep-r b").forEach(function (el) { el._moCount = true; io.observe(el); });
+    document.querySelectorAll("[data-seq], [data-in]").forEach(function (el) { el.classList.add("mo-pre"); io.observe(el); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

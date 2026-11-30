@@ -1228,3 +1228,22 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:899px){ .mkt{margin-top:8px} .mkt a{min-height:44px;padding:0 16px} }
 @media (min-width:900px){ .nav-panel .mkt{margin-left:12px} }
 .fin-c a[href^="mailto:"]{white-space:nowrap}
+/* motion */
+:root{--mo-ease:cubic-bezier(.2,.8,.2,1.08);--mo-out:cubic-bezier(.16,1,.3,1)}
+.mo .mo-h .mw{display:inline-block;opacity:0;transform:translateY(.38em)}
+.mo .mo-h.in .mw{opacity:1;transform:none;transition:opacity .5s var(--mo-out),transform .6s var(--mo-ease);transition-delay:calc(var(--i) * 70ms)}
+.mo .mo-pre[data-seq] > *{opacity:0;transform:translateY(10px) scale(.98)}
+.mo .mo-pre[data-seq] > .on{opacity:1;transform:none;transition:opacity .35s var(--mo-out),transform .45s var(--mo-ease)}
+.mo-typing{align-self:flex-start;display:inline-flex;gap:4px;padding:10px 12px;border-radius:14px;background:#fff;opacity:1}
+.mo-typing i{width:6px;height:6px;border-radius:50%;background:#9aa3ad;animation:mo-dot 1s infinite}
+.mo-typing i:nth-child(2){animation-delay:.15s}.mo-typing i:nth-child(3){animation-delay:.3s}
+@keyframes mo-dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+.btn{transition:transform .25s var(--mo-ease),background-color .2s,border-color .2s,color .2s}
+.btn:active{transform:scale(.97);transition-duration:.08s}
+.bill button:active,.mkt a:active{transform:scale(.96)}
+@media (hover:hover){
+.pkt,.rf-get-grid article,.rf-for-grid li,.bn-grid .tile{transition:transform .3s var(--mo-ease),border-color .2s}
+.pkt:hover,.rf-get-grid article:hover,.rf-for-grid li:hover,.bn-grid .tile:hover{transform:translateY(-3px)}
+}
+@media (prefers-reduced-motion:reduce){ .btn,.pkt,.rf-get-grid article,.rf-for-grid li,.bn-grid .tile{transition:none!important;transform:none!important} }
+@media (prefers-reduced-motion:reduce){ .st-tap{animation:none!important} }
