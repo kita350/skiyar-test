@@ -81,8 +81,10 @@
     var hero = document.querySelector("section.hero");
     if (hero) {
       var showHero = function () { hero.classList.add("mo-hero"); };
-      requestAnimationFrame(function () { requestAnimationFrame(showHero); });
-      setTimeout(showHero, 2500);
+      // под фирменной заставкой (html.ld-on) первый экран ждёт, пока она уедет
+      var startHero = function () { requestAnimationFrame(function () { requestAnimationFrame(showHero); }); };
+      if (root.classList.contains("ld-on") && !window.LD_DONE) { document.addEventListener("ld:done", startHero); setTimeout(showHero, 3200); }
+      else { startHero(); setTimeout(showHero, 2500); }
     }
     document.querySelectorAll(".bn-grid, .pkb-grid, .rf-cmp-grid, .steps-l, .faq > .wrap > div, .biz-grid, .gr-grid").forEach(function (el) {
       el.setAttribute("data-stg", "");
