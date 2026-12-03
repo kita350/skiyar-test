@@ -28,7 +28,7 @@
   // размеры в координатах .phone (до масштаба --k): экран 244×526 с отступом 10 px
   var SW = 244, SH = 526, P = 10, s = SW / (C[1][0] - C[0][0]);
   var img = document.createElement("img"); img.className = "st-3d"; img.alt = ""; img.setAttribute("aria-hidden", "true");
-  img.width = J.w; img.height = J.h; img.src = base + "f" + F + ".webp";
+  img.width = J.w; img.height = J.h; img.loading = "lazy"; img.decoding = "async"; img.src = base + "f" + F + ".webp";
   var L = P - C[0][0] * s, T = P - C[0][1] * s;
   img.style.cssText = "left:" + L.toFixed(2) + "px;top:" + T.toFixed(2) + "px;width:" + (J.w * s).toFixed(2) + "px;height:" + (J.h * s).toFixed(2) + "px";
   ph.classList.add("p3s"); ph.insertBefore(img, ph.firstChild);

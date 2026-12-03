@@ -19,7 +19,7 @@
     var old = wrap.querySelector(".phone"), screen = old && old.querySelector(".screen");
     if (!screen) return;
     var box = document.createElement("div"); box.className = "p3";
-    var img = document.createElement("img"); img.className = "lv-3d"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.width = J.w; img.height = J.h; img.src = base + "f00.webp";
+    var img = document.createElement("img"); img.className = "lv-3d"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.width = J.w; img.height = J.h; img.loading = "lazy"; img.decoding = "async"; img.src = base + "f00.webp";
     screen.classList.add("p3-screen");
     screen.insertAdjacentHTML("beforeend", '<i class="lv-island" aria-hidden="true"></i>');
     // строка состояния, как у настоящего телефона: время, сеть, Wi-Fi, батарея

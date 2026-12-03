@@ -462,9 +462,9 @@ document.documentElement.classList.add("js");
 
   function start(J) {
     var N = J.n, FW = J.w, FH = J.h, imgs = new Array(N), cur = -1, want = 0;
-    var cv = document.createElement("img"); cv.className = "lv-3d"; cv.alt = ""; cv.setAttribute("aria-hidden", "true");
-    cv.width = FW; cv.height = FH;
-    ph.insertBefore(cv, scr);
+    // первый кадр уже стоит в HTML (fetchpriority="high") — виден сразу, не ждёт скрипта; иначе создаём
+    var cv = ph.querySelector("img.lv-3d");
+    if (!cv) { cv = document.createElement("img"); cv.className = "lv-3d"; cv.alt = ""; cv.setAttribute("aria-hidden", "true"); cv.width = FW; cv.height = FH; ph.insertBefore(cv, scr); }
     // второй слой: соседний кадр поверх с прозрачностью = доля между кадрами → поворот плавный на каждом кадре экрана, без «ступенек»
     var cv2 = document.createElement("img"); cv2.className = "lv-3d lv-3d2"; cv2.alt = ""; cv2.setAttribute("aria-hidden", "true");
     cv2.width = FW; cv2.height = FH; cv2.style.opacity = "0"; ph.insertBefore(cv2, scr);
@@ -473,13 +473,6 @@ document.documentElement.classList.add("js");
     document.documentElement.classList.add("ph3d");
     // детали настоящего телефона поверх живого экрана: островок камеры, строка ввода, значки сети
     scr.insertAdjacentHTML("beforeend", '<i class="lv-island" aria-hidden="true"></i><i class="lv-input" aria-hidden="true"></i><i class="lv-send" aria-hidden="true"></i>');
-    // вверху переписки — карточка профиля, как в Instagram при новом чате: экран не пустой; имя и буква меняются с нишей
-    var body = scr.querySelector(".lv-body"), hdN = scr.querySelector(".lv-hd b"), hdA = scr.querySelector(".lv-av"), hdS = scr.querySelector(".lv-hd small");
-    if (body && hdN) {
-      body.insertAdjacentHTML("afterbegin", '<div class="lv-prof" aria-hidden="true"><i class="lv-prof-av"></i><b></b><small></small></div>');
-      var pf = body.firstChild, syncP = function () { pf.querySelector("b").textContent = hdN.textContent; pf.querySelector("i").textContent = hdA ? hdA.textContent : ""; pf.querySelector("small").textContent = hdS ? hdS.textContent : ""; };
-      syncP(); if (window.MutationObserver) new MutationObserver(syncP).observe(scr.querySelector(".lv-hd"), { subtree: true, childList: true, characterData: true });
-    }
     // «Напоминание отправлено» — пуш-уведомление на самом экране телефона (поворачивается вместе с ним)
     var toast = box.querySelector(".lv-toast");
     if (toast) { scr.appendChild(toast); toast.insertAdjacentHTML("afterbegin", '<i class="lv-wa" aria-hidden="true"></i>'); }
@@ -570,9 +563,12 @@ document.documentElement.classList.add("js");
 
     var got = 1;
     want = ST;
+    // остальные 71 кадр — только после загрузки страницы и в простое: не отнимают канал у первого экрана
+    function rest() { for (var i = 0; i < N; i++) if (i !== ST) load(i, function () { if (++got === N) startIntro(); }); }
+    function later() { if (window.requestIdleCallback) requestIdleCallback(rest, { timeout: 1500 }); else setTimeout(rest, 300); }
     load(ST, function () {
       size();
-      for (var i = 0; i < N; i++) if (i !== ST) load(i, function () { if (++got === N) startIntro(); });
+      if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
     });
     cv.src = base + "f" + ST + ".webp"; size(); fit(J.corners[ST]); cur = ST; // сразу первый кадр: место под телефон занято с первой отрисовки
     window.addEventListener("load", function () { size(); }, { once: true });
@@ -618,7 +614,7 @@ document.documentElement.classList.add("js");
     var old = wrap.querySelector(".phone"), screen = old && old.querySelector(".screen");
     if (!screen) return;
     var box = document.createElement("div"); box.className = "p3";
-    var img = document.createElement("img"); img.className = "lv-3d"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.width = J.w; img.height = J.h; img.src = base + "f00.webp";
+    var img = document.createElement("img"); img.className = "lv-3d"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.width = J.w; img.height = J.h; img.loading = "lazy"; img.decoding = "async"; img.src = base + "f00.webp";
     screen.classList.add("p3-screen");
     screen.insertAdjacentHTML("beforeend", '<i class="lv-island" aria-hidden="true"></i>');
     // строка состояния, как у настоящего телефона: время, сеть, Wi-Fi, батарея
@@ -706,7 +702,7 @@ document.documentElement.classList.add("js");
   // размеры в координатах .phone (до масштаба --k): экран 244×526 с отступом 10 px
   var SW = 244, SH = 526, P = 10, s = SW / (C[1][0] - C[0][0]);
   var img = document.createElement("img"); img.className = "st-3d"; img.alt = ""; img.setAttribute("aria-hidden", "true");
-  img.width = J.w; img.height = J.h; img.src = base + "f" + F + ".webp";
+  img.width = J.w; img.height = J.h; img.loading = "lazy"; img.decoding = "async"; img.src = base + "f" + F + ".webp";
   var L = P - C[0][0] * s, T = P - C[0][1] * s;
   img.style.cssText = "left:" + L.toFixed(2) + "px;top:" + T.toFixed(2) + "px;width:" + (J.w * s).toFixed(2) + "px;height:" + (J.h * s).toFixed(2) + "px";
   ph.classList.add("p3s"); ph.insertBefore(img, ph.firstChild);
