@@ -1229,6 +1229,32 @@ h1,h2,h3{text-wrap:balance}
 @media (min-width:900px){ .nav-panel .mkt{margin-left:12px} }
 .fin-c a[href^="mailto:"]{white-space:nowrap}
 @media (max-width:899px){ body:not([data-mk]) .foot{padding-bottom:160px} }
+/* am-layout */
+.pv[data-kind="tours"]{background:#1f1a17;color:#f5efe8}
+.pv[data-kind="tours"] .pv-kind{color:#e8a27c}
+.pv[data-kind="tours"] .pv-btn{background:#c4562f;color:#fff}
+.pv[data-kind="tours"] .pv-img{object-fit:cover;object-position:top center}
+.pv[data-kind="tours"] .pv-body{grid-template-columns:minmax(0,1fr) 52%}
+.pv[data-kind="tours"] .pv-name{font-size:clamp(24px,6vw,40px)}
+@media (min-width:900px){
+#biz .biz-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (min-width:900px) and (max-width:1199px){
+#demos .in-panel{padding-inline:32px;column-gap:36px}
+#demos .in-info h3{font-size:28px}
+.how .how-side h2{font-size:36px}
+.try .ty-head h2{font-size:clamp(34px,3.65vw,44px)}
+.nz-ex .in-panel{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:32px;gap:36px}
+.nz-ex .in-info h2{font-size:42px}
+[lang="ru"] .t-guar h3{font-size:30px}
+.foot-cols a[href^="mailto:"]{overflow-wrap:anywhere}
+}
+@media (min-width:1200px){
+#demos .in-tabs{gap:6px}
+#demos .in-tabs button{padding-inline:6px}
+#demos .in-tabs b{font-size:14px}
+#demos .in-tabs.in-tabs-split{display:grid}
+}
 /* motion */
 :root{--mo-ease:cubic-bezier(.2,.8,.2,1.08);--mo-out:cubic-bezier(.16,1,.3,1)}
 .mo .mo-h .mw{display:inline-block;max-width:100%;opacity:0;transform:translateY(.7em) rotate(2deg)}

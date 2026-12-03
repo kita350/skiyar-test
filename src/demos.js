@@ -39,4 +39,10 @@ export default {
     en: "https://tsiran.skiyar-templates.workers.dev/en/",
     rf: "", premium: true,
   },
+  tours: {
+    hy: "https://lernor.skiyar-templates.workers.dev/",
+    ru: "https://lernor.skiyar-templates.workers.dev/ru/",
+    en: "https://lernor.skiyar-templates.workers.dev/en/",
+    rf: "", premium: true,
+  },
 };

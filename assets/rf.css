@@ -381,7 +381,7 @@ h1{font-size:clamp(48px,4.4vw,66px)}
 .ind h2{margin:0 0 18px;font-weight:800;font-size:clamp(30px,8vw,56px);line-height:1.04;letter-spacing:-.035em}
 [data-lang="hy"] .ind h2{font-size:clamp(27px,7.2vw,48px);line-height:1.1}
 .ind .lead{margin:0 0 30px;color:var(--c-c3cad8);font-size:17px;max-width:32em}
-.in-tabs{display:flex;gap:8px;-webkit-mask-image:linear-gradient(90deg,var(--c-000) 85%,transparent);mask-image:linear-gradient(90deg,var(--c-000) 85%,transparent);overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut) 4px;scroll-padding-inline:var(--gut)}
+.in-tabs{display:flex;gap:8px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut) 4px;scroll-padding-inline:var(--gut)}
 .in-tabs::-webkit-scrollbar{display:none}
 .in-tabs button{flex:none;display:grid;justify-items:start;gap:2px;padding:13px 18px;border-radius:12px;border:1px solid var(--line-2);background:none;color:var(--c-c3cad8);cursor:pointer;text-align:left;font:500 14px/1.2 var(--font)}
 .in-tabs .in-on{display:none}

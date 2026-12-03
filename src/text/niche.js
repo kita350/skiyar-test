@@ -1,11 +1,11 @@
 /* Переключатель ниши в живом телефоне первого экрана. Салон берёт тексты из hero.js.
-   Цены пакетов — как в nz-au.js. Названия вымышленные; TSIRAN — наше демо. HY — на вычитку. */
+   Цены пакетов — как в nz-au.js. Названия вымышленные; TSIRAN и LERNOR — наши демо. */
 (function () {
   var C = {
     hy: {
       nicheLbl: "Ձեր բիզնեսը", nicheAria: "Ընտրեք ոլորտը",
-      nicheChips: ["Սրահ","Ռեստորան","Հյուրատուն","Ավտոսերվիս","Կլինիկա","Դասընթացներ","Անշարժ գույք","Վերանորոգում","Խանութ"],
-      nichePrice: ["Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական"],
+      nicheChips: ["Սրահ","Ռեստորան","Հյուրատուն","Ավտոսերվիս","Կլինիկա","Դասընթացներ","Անշարժ գույք","Վերանորոգում","Խանութ","Տուրեր"],
+      nichePrice: ["Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական","Lite 20 000 ֏ · Business 30 000 ֏ ամսական"],
       niches: [
         {"name":"Liora Beauty","av":"L","msg":"Բարև ձեզ, ուրբաթ օրը մատնահարդարման ազատ ժամ կա՞","autoT":"Հիմա փակ ենք, բայց ազատ ժամերը կարող եք տեսնել այստեղ","btn":"Գրանցվել առցանց","ok":"Գրանցված է՝ ուրբաթ 11:00, մատնահարդարում","toast":"Հինգշաբթի 18:00, Ռուզանը պատասխանեց՝ «Կգամ»"},
         {"name":"Oriane Grill","av":"O","msg":"Բարի երեկո, շաբաթ օրը 20:00-ին չորս հոգու սեղան կա՞։","autoT":"Հիմա չենք կարող պատասխանել, բայց ազատ սեղանները կարող եք տեսնել այստեղ","btn":"Ամրագրել սեղան","ok":"Ամրագրված է՝ շաբաթ 20:00, սեղան 4 հոգու համար","toast":"Շաբաթ 12:00, Արամը պատասխանեց՝ «Կգանք»"},
@@ -15,13 +15,14 @@
         {"name":"Lingua Lab","av":"L","msg":"Բարև ձեզ, անգլերենի փորձնական դաս կա՞","autoT":"Հիմա չենք կարող պատասխանել, բայց խմբերն ու ազատ տեղերը կարող եք տեսնել այստեղ","btn":"Գրանցվել փորձնական դասի","ok":"Գրանցված է՝ երեքշաբթի 19:00, փորձնական դաս","toast":"Երկուշաբթի 18:00, Մարիամը պատասխանեց՝ «Կգամ»"},
         {"name":"Domus Realty","av":"D","msg":"Բարև ձեզ, Արաբկիրում երկսենյականը դեռ ակտուա՞լ է","autoT":"Հիմա չենք կարող պատասխանել, բայց բոլոր օբյեկտները կարող եք տեսնել այստեղ","btn":"Դիտել օբյեկտները","ok":"Հայտ՝ երկսենյակ, Արաբկիր, դիտում շաբաթ 12:00","toast":"Ուրբաթ 18:00, Տիգրանը պատասխանեց՝ «Կգամ»"},
         {"name":"Forma Repair","av":"F","msg":"Բարև ձեզ, 60 մ² բնակարանի վերանորոգումն ինչ կարժենա՞","autoT":"Հիմա չենք կարող պատասխանել, բայց մոտավոր գինը կարող եք հաշվել այստեղ","btn":"Հաշվել գինը","ok":"Հայտ՝ վերանորոգում 60 մ², չափագրում հինգշաբթի 11:00","toast":"Չորեքշաբթի 18:00, Անին պատասխանեց՝ «Սպասում եմ»"},
-        {"name":"TSIRAN","av":"T","msg":"Բարև ձեզ։ Շապիկի M չափսը կա՞։","autoT":"Այո, առկա է։ Գինը՝ 8 000 ֏։ Առաքո՞ւմ, թե՞ խանութից կվերցնեք։","btn":"Պատվիրել","ok":"Պատվերը պատրաստ է։ Կարող եք վերցնել խանութից։","toast":"Հիշեցում՝ պատվերը պատրաստ է, կարող եք վերցնել խանութից։"}
+        {"name":"TSIRAN","av":"T","msg":"Բարև ձեզ։ Շապիկի M չափսը կա՞։","autoT":"Այո, առկա է։ Գինը՝ 8 000 ֏։ Առաքո՞ւմ, թե՞ խանութից կվերցնեք։","btn":"Պատվիրել","ok":"Պատվերը պատրաստ է։ Կարող եք վերցնել խանութից։","toast":"Հիշեցում՝ պատվերը պատրաստ է, կարող եք վերցնել խանութից։"},
+        {"name":"LERNOR","av":"L","msg":"Շաբաթ օրը Տաթև գնալու տեղ կա՞։","autoT":"Այո, 32 000 ֏։ Հավաքը՝ 8:00-ին։","btn":"Ամրագրել","ok":"Ամրագրված է՝ Տաթև, շաբաթ, մեկ տեղ։","toast":"Հիշեցում՝ վաղը 8:00-ին, Հանրապետության հրապարակում։"}
       ]
     },
     ru: {
       nicheLbl: "Ваш бизнес", nicheAria: "Выберите отрасль",
-      nicheChips: ["Салон","Ресторан","Гостиница","Автосервис","Клиника","Курсы","Недвижимость","Ремонт","Магазин"],
-      nichePrice: ["Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц"],
+      nicheChips: ["Салон","Ресторан","Гостиница","Автосервис","Клиника","Курсы","Недвижимость","Ремонт","Магазин","Туры"],
+      nichePrice: ["Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц","Lite 20 000 ֏ · Business 30 000 ֏ в месяц"],
       niches: [
         {"name":"Liora Beauty","av":"L","msg":"Здравствуйте, на маникюр в пятницу есть время?","autoT":"Сейчас закрыто, но свободное время видно здесь","btn":"Записаться онлайн","ok":"Запись: пятница 11:00, маникюр","toast":"Четверг 18:00, Рузан ответила «Приду»"},
         {"name":"Oriane Grill","av":"O","msg":"Добрый вечер, есть столик на четверых в субботу в 20:00?","autoT":"Сейчас не можем ответить, но свободные столы видно здесь","btn":"Забронировать стол","ok":"Бронь: суббота 20:00, стол на 4","toast":"Суббота 12:00, Арам ответил «Будем»"},
@@ -31,13 +32,14 @@
         {"name":"Lingua Lab","av":"L","msg":"Здравствуйте, есть пробное занятие по английскому?","autoT":"Сейчас не можем ответить, но группы и свободные места видно здесь","btn":"Записаться на пробное","ok":"Запись: вторник 19:00, пробное занятие","toast":"Понедельник 18:00, Мариам ответила «Приду»"},
         {"name":"Domus Realty","av":"D","msg":"Здравствуйте, двушка в Арабкире ещё актуальна?","autoT":"Сейчас не можем ответить, но все объекты видно здесь","btn":"Смотреть объекты","ok":"Заявка: двушка, Арабкир, просмотр в субботу 12:00","toast":"Пятница 18:00, Тигран ответил «Буду»"},
         {"name":"Forma Repair","av":"F","msg":"Здравствуйте, сколько стоит ремонт квартиры 60 м²?","autoT":"Сейчас не можем ответить, но примерную цену можно посчитать здесь","btn":"Посчитать цену","ok":"Заявка: ремонт 60 м², замер в четверг 11:00","toast":"Среда 18:00, Ани ответила «Жду»"},
-        {"name":"TSIRAN","av":"T","msg":"Здравствуйте! Футболка в размере M есть?","autoT":"Да, в наличии. Цена — 8 000 ֏. Доставка или самовывоз?","btn":"Заказать","ok":"Заказ готов! Можете забрать его в магазине.","toast":"Напоминание: заказ готов, заберите в магазине."}
+        {"name":"TSIRAN","av":"T","msg":"Здравствуйте! Футболка в размере M есть?","autoT":"Да, в наличии. Цена — 8 000 ֏. Доставка или самовывоз?","btn":"Заказать","ok":"Заказ готов! Можете забрать его в магазине.","toast":"Напоминание: заказ готов, заберите в магазине."},
+        {"name":"LERNOR","av":"L","msg":"Есть места на Татев в субботу?","autoT":"Да, 32 000 ֏. Сбор в 8:00.","btn":"Забронировать место","ok":"Бронь на субботу: Татев, одно место.","toast":"Напоминание: завтра в 8:00, площадь Республики."}
       ]
     },
     en: {
       nicheLbl: "Your business", nicheAria: "Pick your business type",
-      nicheChips: ["Salon","Restaurant","Hotel","Car service","Clinic","Courses","Real estate","Renovation","Shop"],
-      nichePrice: ["Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month"],
+      nicheChips: ["Salon","Restaurant","Hotel","Car service","Clinic","Courses","Real estate","Renovation","Shop","Tours"],
+      nichePrice: ["Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month","Lite 20 000 ֏ · Business 30 000 ֏ a month"],
       niches: [
         {"name":"Liora Beauty","av":"L","msg":"Hi, any time for a manicure on Friday?","autoT":"We’re closed now, but you can see free times here","btn":"Book online","ok":"Booked: Friday 11:00, manicure","toast":"Thursday 18:00, Ruzan replied “I’ll be there”"},
         {"name":"Oriane Grill","av":"O","msg":"Good evening, any table for four on Saturday at 20:00?","autoT":"We can’t reply right now, but you can see free tables here","btn":"Book a table","ok":"Booked: Saturday 20:00, table for 4","toast":"Saturday 12:00, Aram replied “We’ll be there”"},
@@ -47,7 +49,8 @@
         {"name":"Lingua Lab","av":"L","msg":"Hello, is there a trial English lesson?","autoT":"We can’t reply right now, but you can see groups and free places here","btn":"Book a trial lesson","ok":"Booked: Tuesday 19:00, trial lesson","toast":"Monday 18:00, Mariam replied “I’ll be there”"},
         {"name":"Domus Realty","av":"D","msg":"Hello, is the 2-room flat in Arabkir still available?","autoT":"We can’t reply right now, but you can see all listings here","btn":"See listings","ok":"Request: 2-room flat, Arabkir, viewing Saturday 12:00","toast":"Friday 18:00, Tigran replied “I’ll be there”"},
         {"name":"Forma Repair","av":"F","msg":"Hello, how much is renovating a 60 m² flat?","autoT":"We can’t reply right now, but you can estimate the price here","btn":"Estimate the price","ok":"Request: renovation 60 m², measuring Thursday 11:00","toast":"Wednesday 18:00, Ani replied “I’ll be waiting”"},
-        {"name":"TSIRAN","av":"T","msg":"Hello! Is the T-shirt available in size M?","autoT":"Yes, in stock. It costs 8 000 ֏. Delivery or pickup?","btn":"Order","ok":"Your order is ready! You can collect it at the shop.","toast":"Reminder: your order is ready to collect at the shop."}
+        {"name":"TSIRAN","av":"T","msg":"Hello! Is the T-shirt available in size M?","autoT":"Yes, in stock. It costs 8 000 ֏. Delivery or pickup?","btn":"Order","ok":"Your order is ready! You can collect it at the shop.","toast":"Reminder: your order is ready to collect at the shop."},
+        {"name":"LERNOR","av":"L","msg":"Any seats for Tatev on Saturday?","autoT":"Yes, 32 000 ֏. Meet at 8:00.","btn":"Book a seat","ok":"Booked: one seat to Tatev on Saturday.","toast":"Reminder: meet tomorrow at 8:00 in Republic Square."}
       ]
     }
   };

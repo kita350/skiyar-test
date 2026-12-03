@@ -4,6 +4,7 @@
   var E = {
     hy: {
       ftSite: "Կայքում",
+      ftTours: "Տուրեր",
       hwTitle: "Ինչպես ենք աշխատում",
       hwSub: "Առաջին հաղորդագրությունից մինչև գործարկում՝ մոտ երկու շաբաթ։",
       s1t: "Գրում եք մեզ", s1p: "Կամ պատասխանում եք մեր հաղորդագրությանը։", s1d: "օր 0",
@@ -38,6 +39,7 @@
     },
     ru: {
       ftSite: "На сайте",
+      ftTours: "Туры",
       hwTitle: "Как мы работаем",
       hwSub: "От первого сообщения до запуска — около двух недель.",
       s1t: "Пишете нам", s1p: "Или отвечаете на наше сообщение.", s1d: "день 0",
@@ -72,6 +74,7 @@
     },
     en: {
       ftSite: "On the site",
+      ftTours: "Tours",
       hwTitle: "How we work",
       hwSub: "From the first message to launch: about two weeks.",
       s1t: "You message us", s1p: "Or reply to our message.", s1d: "day 0",

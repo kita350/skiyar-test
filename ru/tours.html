@@ -1,0 +1,255 @@
+<!doctype html>
+<!-- Шаблон страницы ниши (ТЗ ч.7). 9/tours//tours и ключи n_* подставляет tools/build.mjs из PAGES. -->
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сайт для туров с прямой бронью — SKIYAR</title>
+<script>try{if(!sessionStorage.getItem("skl")){sessionStorage.setItem("skl","1");document.documentElement.classList.add("ld-on")}}catch(e){}</script>
+<style>.ld{display:none}.ld-on{overflow:hidden}.ld-on .fab,.ld-on [data-skiyar-chat]{visibility:hidden}
+.ld-on .ld{display:grid;place-items:center;position:fixed;inset:0;z-index:2147483600;background:#02030A;color:#f7f9ff;font-family:Manrope,"Noto Sans Armenian",system-ui,sans-serif;text-align:center;touch-action:none;overscroll-behavior:none}
+.ld .ld-k{position:relative;width:112px;height:88px;margin:0 auto 20px}
+.ld .ld-bub,.ld .ld-s{position:absolute;left:50%;top:50%;background:#0D1221;border:1px solid rgba(121,137,170,.38)}
+.ld .ld-bub{width:112px;height:68px;margin:-34px 0 0 -56px;border-radius:20px 20px 20px 7px;display:flex;gap:7px;align-items:center;justify-content:center;animation:ld-out .25s cubic-bezier(.16,1,.3,1) .4s forwards}
+.ld .ld-bub i{width:10px;height:10px;border-radius:50%;background:#8EB2DF;opacity:.45;animation:ld-dot .6s steps(3) infinite}.ld .ld-bub i:nth-child(2){animation-delay:.12s}.ld .ld-bub i:nth-child(3){animation-delay:.24s}
+.ld .ld-s{width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:20px;border-color:#5296E1;display:grid;place-items:center;font:800 46px/1 Manrope,system-ui,sans-serif;color:#5296E1;opacity:0;transform:scale(.62);animation:ld-pop .4s cubic-bezier(.2,.8,.2,1.08) .45s forwards}
+.ld .ld-w{display:flex;justify-content:center;font:800 28px/1 Manrope,system-ui,sans-serif;letter-spacing:.32em;padding-left:.32em}.ld .ld-w span{display:inline-block;opacity:0;transform:translateY(12px);animation:ld-up .45s cubic-bezier(.2,.8,.2,1.08) forwards}
+.ld .ld-sub{margin-top:14px;font-size:15px;color:#7989AA;opacity:0;transform:translateY(8px);animation:ld-up .5s cubic-bezier(.16,1,.3,1) .7s forwards}
+.ld.ld-go{transform:translateY(-100%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+@keyframes ld-dot{40%{opacity:1;transform:translateY(-3px)}}@keyframes ld-out{to{opacity:0;transform:scale(.8)}}
+@keyframes ld-pop{to{opacity:1;transform:none}}@keyframes ld-up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ld *{animation:none!important}.ld .ld-bub{display:none}.ld .ld-s,.ld .ld-w span,.ld .ld-sub{opacity:1;transform:none}.ld.ld-go{transform:none;opacity:0;transition:opacity .3s}}</style>
+<meta name="description" content="Сайт на трёх языках для гидов и турагентств: маршруты, цены, даты выездов, свободные места и бронь в WhatsApp.">
+<link rel="canonical" href="https://kita350.github.io/ru/tours.html">
+<link rel="alternate" hreflang="hy" href="https://kita350.github.io/tours.html">
+<link rel="alternate" hreflang="ru" href="https://kita350.github.io/ru/tours.html">
+<link rel="alternate" hreflang="en" href="https://kita350.github.io/en/tours.html">
+<link rel="alternate" hreflang="x-default" href="https://kita350.github.io/tours.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKIYAR">
+<meta property="og:title" content="Сайт для туров с прямой бронью — SKIYAR">
+<meta property="og:description" content="Сайт на трёх языках для гидов и турагентств: маршруты, цены, даты выездов, свободные места и бронь в WhatsApp.">
+<meta property="og:url" content="https://kita350.github.io/ru/tours.html">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://kita350.github.io/assets/img/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#02030A">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/img/fonts/manrope-latin-800.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/img/fonts/manrope-latin-400.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/img/fonts/manrope-cyrillic-800.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/img/fonts/manrope-cyrillic-400.woff2">
+<link rel="stylesheet" href="../assets/tours.css?v=fdb2aa2a">
+<script>window.SKIYAR_DEMOS={"salon":{"hy":"demo/salon/?lang=hy","ru":"demo/salon/?lang=ru","en":"demo/salon/?lang=en","rf":"","premium":false},"restaurant":{"hy":"demo/restaurant/?lang=hy","ru":"demo/restaurant/?lang=ru","en":"demo/restaurant/?lang=en","rf":"","premium":false},"hotel":{"hy":"demo/hotel/?lang=hy","ru":"demo/hotel/?lang=ru","en":"demo/hotel/?lang=en","rf":"","premium":false},"auto":{"hy":"https://varpet.skiyar-templates.workers.dev/","ru":"https://varpet.skiyar-templates.workers.dev/ru/","en":"https://varpet.skiyar-templates.workers.dev/en/","rf":"","premium":true},"clinic":{"hy":"demo/clinic/?lang=hy","ru":"demo/clinic/?lang=ru","en":"demo/clinic/?lang=en","rf":"","premium":false},"courses":{"hy":"demo/courses/?lang=hy","ru":"demo/courses/?lang=ru","en":"demo/courses/?lang=en","rf":"","premium":false},"realty":{"hy":"demo/realty/?lang=hy","ru":"demo/realty/?lang=ru","en":"demo/realty/?lang=en","rf":"","premium":false},"repair":{"hy":"demo/repair/?lang=hy","ru":"demo/repair/?lang=ru","en":"demo/repair/?lang=en","rf":"","premium":false},"shop":{"hy":"https://tsiran.skiyar-templates.workers.dev/","ru":"https://tsiran.skiyar-templates.workers.dev/ru/","en":"https://tsiran.skiyar-templates.workers.dev/en/","rf":"","premium":true},"tours":{"hy":"https://lernor.skiyar-templates.workers.dev/","ru":"https://lernor.skiyar-templates.workers.dev/ru/","en":"https://lernor.skiyar-templates.workers.dev/en/","rf":"","premium":true}};</script>
+<script>window.PAGE_LANG="ru";document.documentElement.classList.add("ph3d")</script>
+<script src="../assets/tours.js?v=fdb2aa2a" defer></script>
+</head>
+<body data-lang="hy" data-niche="9">
+<div class="ld" id="ld" aria-hidden="true"><div><div class="ld-k"><div class="ld-bub"><i></i><i></i><i></i></div><div class="ld-s">S</div></div><div class="ld-w"><span style="animation-delay:480ms">S</span><span style="animation-delay:520ms">K</span><span style="animation-delay:560ms">I</span><span style="animation-delay:600ms">Y</span><span style="animation-delay:640ms">A</span><span style="animation-delay:680ms">R</span></div><div class="ld-sub">онлайн-администратор</div></div></div>
+<script>(function(){var d=document.documentElement,l=document.getElementById("ld"),t0,done=0;
+function end(){if(l.parentNode)l.parentNode.removeChild(l);d.classList.remove("ld-on")}
+if(!d.classList.contains("ld-on"))return end();
+requestAnimationFrame(function(){t0=performance.now();if(t0>900){window.LD_DONE=1;document.dispatchEvent(new Event("ld:done"));return end()}
+function hide(){if(done)return;done=1;window.LD_DONE=1;document.dispatchEvent(new Event("ld:done"));setTimeout(function(){l.classList.add("ld-go");setTimeout(end,720)},280)}
+function go(){setTimeout(hide,Math.max(0,t0+1500-performance.now()))}
+if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(hide,Math.max(0,Math.max(t0+1500,2200)-performance.now()))})})();</script>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="./"><i>S</i>SKIYAR</a>
+    <div class="nav-panel" id="navPanel">
+      <nav class="nav-links"><a href="packages.html" data-t="navPk">Пакеты</a><a href="index.html#biz" data-t="navDemo">Ниши</a><a href="index.html#faq" data-t="navFaq">Вопросы</a></nav>
+      <div class="langs" role="group" data-t-aria="langAria" aria-label="Язык сайта">
+        <a href="../tours.html" hreflang="hy" data-lang-btn="hy">Հայ</a><a href="../ru/tours.html" hreflang="ru" data-lang-btn="ru" aria-current="page">Рус</a><a href="../en/tours.html" hreflang="en" data-lang-btn="en">Eng</a>
+      </div>
+      <div class="mkt" role="group" data-t-aria="mktAria" aria-label="Страна"><a href="./" aria-current="page" data-t="mktAm">Армения</a><a href="../rf/" data-t="mktRu">Россия</a></div>
+    </div>
+    <span class="nav-clock" aria-hidden="true">23:47</span>
+    <details class="lang-dd">
+      <summary data-t-aria="langAria" aria-label="Язык сайта"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-cur"></span></summary>
+      <div class="langs lang-menu" role="group" data-t-aria="langAria" aria-label="Язык сайта">
+        <a href="../tours.html" hreflang="hy" data-lang-btn="hy">Հայ</a><a href="../ru/tours.html" hreflang="ru" data-lang-btn="ru" aria-current="page">Рус</a><a href="../en/tours.html" hreflang="en" data-lang-btn="en">Eng</a>
+      </div>
+    </details>
+    <a class="nav-demo" target="_blank" rel="noopener" data-wa="tr_wa" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D1%83%D1%8E%20%D1%82%D1%83%D1%80%D1%8B%20%D0%B8%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE-%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20" data-t="navCta" data-t-aria="navCtaAria" aria-label="Написать ДЕМО в WhatsApp">ДЕМО</a>
+    <button type="button" class="nav-burger" aria-expanded="false" aria-controls="navPanel" data-t-aria="menuAria" aria-label="Меню"><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero nz-hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1 data-t="tr_h1">Сайт для туров с прямой бронью</h1>
+      <p class="h-price" data-t="tr_price">Lite 20 000 ֏ · Business 30 000 ֏ в месяц</p>
+      <p class="sub" data-t-html="tr_sub">Для турагентств, гидов, джип-туров и походов. Турист выбирает маршрут, видит цену и свободные места на нужную дату и бронирует <span class=nw>в WhatsApp</span>.</p>
+      <div class="cta">
+        <a class="btn btn-main" target="_blank" rel="noopener" data-wa="tr_wa" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D1%83%D1%8E%20%D1%82%D1%83%D1%80%D1%8B%20%D0%B8%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE-%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20" data-t="tr_cta1">Демо бесплатно — за 1 день</a>
+        <a class="btn btn-line" data-demo="tours/" data-t="tr_cta2" href="https://lernor.skiyar-templates.workers.dev/ru/" target="_blank" rel="noopener">Посмотреть демо</a>
+      </div>
+      <p class="dm-hint" data-t="dmHint">Пишете название — на следующий день присылаем ссылку. Не понравится — ничего не платите.</p>
+      <p class="pilot" data-t-html="pilot"><b>1‑й месяц бесплатно при договоре на год</b><span>Демо бесплатно → подключение по тарифу → 1‑й месяц бесплатно → дальше по тарифу</span></p>
+    </div>
+    <div class="live" id="live" aria-label="" data-t-aria="lpAria" aria-label="Пример: гость пишет в 23:47 и бронирует сам">
+      <!-- переключатель ниши: тексты src/text/niche.js, логика assets/niche.js -->
+      <div class="niche" role="group" data-t-aria="nicheAria" aria-label="Выберите отрасль">
+        <img class="niche-gor px" src="../assets/img/px/hero-gor-1x.png" width="48" height="72" alt="">
+        <div class="niche-in"><span class="niche-l" data-t="nicheLbl">Ваш бизнес</span><div class="niche-c"></div><p class="niche-p" aria-live="polite"></p></div>
+      </div>
+      <div class="lv-box">
+      <div class="lv-toast" data-step="4"><b data-t="lpToastT">Напоминание отправлено</b><small data-t="lpToastS">11 декабря, Анна ответила «Приедем»</small></div>
+      <div class="lv-phone">
+        <div class="lv-screen">
+          <div class="lv-sb"><span class="lv-time">23:47</span><span class="sbi" aria-hidden="true"><svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 12 5.6 9.1a3.7 3.7 0 0 1 4.8 0z"/><path d="M3.9 7.1a6.4 6.4 0 0 1 8.2 0l-1.1 1.3a4.7 4.7 0 0 0-6 0z"/><path d="M1.6 4.4a9.9 9.9 0 0 1 12.8 0l-1.1 1.3a8.2 8.2 0 0 0-10.6 0z"/></svg><svg viewBox="0 0 27 12" width="25" height="11"><rect x=".6" y=".6" width="22.4" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".45"/><rect x="2.2" y="2.2" width="17" height="7.6" rx="1.8"/><path d="M24.3 4.2v3.6a2 2 0 0 0 0-3.6z" opacity=".45"/></svg></span></div>
+          <div class="lv-hd"><span class="lv-av" aria-hidden="true">V</span><div><b>Velour Lodge</b><small>Instagram</small></div></div>
+          <div class="lv-body">
+            <div class="lv-m lv-out" data-step="0" data-t="lpMsg">Здравствуйте, есть номер на двоих с 12 по 14 декабря?</div>
+            <div class="lv-typing" data-step="1" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="lv-m lv-in" data-step="2"><span class="lv-lbl" data-t="lpAuto">Автоответ · 23:47</span><span data-t="lpAutoT">Сейчас не можем ответить, но свободные даты видно здесь</span><span class="lv-btn" data-t="lpBtn">Забронировать номер</span></div>
+            <div class="lv-m lv-ok" data-step="3"><i aria-hidden="true"></i><span data-t="lpOk">Бронь: 12–14 декабря, номер на двоих</span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <ol class="lv-dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    </div>
+  </div>
+</section>
+<section class="nz-pain" id="pain">
+  <div class="wrap">
+    <h2 data-t="tr_pnT">Знакомо?</h2>
+    <div class="nz-pn">
+      <article><h3 data-t="tr_pn1t">Брони теряются в переписке</h3><p data-t="tr_pn1p">Заявки приходят в директ и WhatsApp. Пока вы ведёте тур, часть сообщений остаётся без ответа.</p></article>
+      <article><h3 data-t="tr_pn2t">«Есть места на субботу?»</h3><p data-t="tr_pn2p">Туристы пишут ночью. Тот, кто дождался ответа утром, мог уже забронировать у другого гида.</p></article>
+      <article><h3 data-t="tr_pn3t">Брони уходят к агрегаторам</h3><p data-t="tr_pn3p">Иностранцы не понимают описание тура на армянском. Они идут на агрегатор, а вы платите комиссию.</p></article>
+    </div>
+  </div>
+</section>
+<section class="how nz-prom" id="promise">
+  <div class="wrap">
+    <div class="how-side">
+      <h2 data-t="tr_promT">Что вы получаете</h2>
+      <p class="lead" data-t="tr_promS">Один сайт для маршрутов, дат выездов и прямых броней.</p>
+    </div>
+    <ol class="steps-l">
+      <li><h3><span data-t="tr_p1t">Даты и места на вашем сайте</span></h3><p data-t="tr_p1p">Маршруты, цены и даты выездов доступны на армянском, русском и английском. Турист видит свободные места и отправляет бронь в WhatsApp.</p></li>
+      <li><h3><span data-t="tr_p2t">Ответ ночью и напоминание накануне</span></h3><p data-t="tr_p2p">ИИ‑администратор отвечает на трёх языках. Накануне выезда турист получает напоминание с местом и временем сбора.</p></li>
+      <li><h3><span data-t="tr_p3t">Карточка в Google Maps</span></h3><p data-t="tr_p3p">В карточке — фото, описание туров и ссылка на сайт с бронью.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="ind nz-ex" id="example" data-demo-base="../demo/">
+  <div class="wrap">
+    <div class="in-panel nz-ex-panel">
+      <div class="in-phone"><div class="phone"><div class="notch"></div><div class="screen"><img data-shot="tours" src="../assets/img/shot-tours-ru.webp" width="375" height="750" alt="" loading="lazy"></div></div></div>
+      <div class="in-info">
+        <h2 data-t="tr_exT">Как выглядит сайт для туров</h2>
+        <p class="in-who" data-t="tr_exP">LERNOR — наше демо с 3D-рельефом Армении, маршрутами, ценами, датами и бронью места в WhatsApp.</p>
+        <div class="in-btns"><a class="btn btn-main" data-demo="tours/" data-t="tr_exBtn" href="https://lernor.skiyar-templates.workers.dev/ru/" target="_blank" rel="noopener">Открыть демо LERNOR</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="how nz-how" id="how">
+  <div class="wrap">
+    <div class="how-side">
+      <h2 data-t="hwTitle">Как мы работаем</h2>
+      <p class="lead" data-t="hwSub">От первого сообщения до запуска — около двух недель.</p>
+    </div>
+    <ol class="steps-l">
+          <li><h3><span data-t="s1t">Пишете нам</span><small data-t="s1d">день 0</small></h3><p data-t="s1p">Или отвечаете на наше сообщение.</p></li>
+          <li><h3><span data-t="s2t">Бесплатный пример</span><small data-t="s2d">день 1</small></h3><p data-t="s2p">Демо сайта с названием вашего бизнеса на трёх языках.</p></li>
+          <li><h3><span data-t="s3t">Созвон</span><small data-t="s3d">день 1–2, 15 минут</small></h3><p data-t="s3p">WhatsApp, Telegram или Google Meet. Смотрим пример и считаем, сколько вы теряете на неявках и ночных сообщениях.</p></li>
+          <li><h3><span data-t="s4t">Договор</span><small data-t="s4d">день 2–3</small></h3><p data-t="s4p">Договор на 12 месяцев, счёт на ИП. Подключение по тарифу пакета, 1‑й месяц абонентки бесплатно.</p></li>
+          <li><h3><span data-t="s5t">Запуск</span><small data-t="s5d">7–10 дней</small></h3><p data-t="s5p">Вы присылаете фото, цены и услуги. Остальное делаем мы.</p></li>
+          <li><h3><span data-t="s6t">Сопровождение</span><small data-t="s6d">каждый месяц</small></h3><p data-t="s6p">Отчёт о записях и правки по запросу.</p></li>
+    </ol>
+  </div>
+</section>
+<!-- data-taken: сколько из 5 мест для первых бизнесов занято; поменять и в src/packages.html, и в плашке src/text/hero.js -->
+<section class="nz-price" id="price">
+  <div class="wrap">
+    <h2 data-t="tr_prT">Цена</h2>
+    <p class="lead" data-t="tr_prS">Цена зависит от размера бизнеса. Договор на год; выйти раньше можно, оплатив бесплатный первый месяц.</p>
+    <div class="nz-pr">
+      <div class="nz-pr-main">
+        <p class="nz-pr-name" data-t="tr_prName">Business · Бронь</p>
+        <p class="nz-pr-sum"><b data-t="tr_prSum">30 000 ֏</b> <span data-t="tr_prPer">в месяц</span></p>
+        <ul class="nz-pr-list">
+          <li data-t-html="tr_pr1">Подключение 50 000 ֏ · <b>1‑й месяц бесплатно</b> при договоре на год</li>
+          <li data-t-html="tr_pr2">Оплата за год сразу — 306 000 ֏ (−15%, без бесплатного месяца)</li>
+          <li data-t-html="tr_pr3"><b>Гарантия:</b> меньше 5 прямых броней за 2 месяца — третий месяц бесплатно</li>
+        </ul>
+        <a class="btn btn-main" target="_blank" rel="noopener" data-wa="tr_waPk" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D1%83%D1%8E%20%D1%82%D1%83%D1%80%D1%8B%20%D0%B8%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20Business%20%C2%B7%20%D0%91%D1%80%D0%BE%D0%BD%D1%8C.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20" data-t="tr_prBtn">Хочу этот пакет</a>
+      </div>
+      <div class="nz-pr-side">
+        <p class="nz-lite" data-t-html="tr_lite"><b>Lite — 20 000 ֏ в месяц</b>, подключение 40 000 ֏. Для маленького бизнеса (например, частный гид): свой сайт, карточка Google и кнопка записи — в вашу программу или нашу простую.</p>
+        <p class="nz-ai" data-t-html="tr_ai"><b>+ AI — +20 000 ֏ в месяц</b>, подключение +30 000 ֏: ИИ отвечает клиентам 24/7: в Telegram уже сейчас, в Instagram и WhatsApp — после одобрения Meta; до 500 диалогов в месяц.</p>
+        <p class="nz-calc" data-t-html="tr_calc">Без подписки: Start — 49 000 ֏ разово (одна страница и Google) или сайт в собственность — от 120 000 ֏.</p>
+        <p class="nz-all"><a href="packages.html" data-t="tr_allPk">Все пакеты и цены</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="faq nz-faq" id="faq">
+  <div class="wrap">
+    <h2 data-t="tr_fqT">Частые вопросы</h2>
+    <div>
+      <details><summary data-t="tr_q1">Можно оставить агрегаторы?</summary><p data-t="tr_a1">Да. Туристы, которые уже нашли вас в Google или соцсетях, смогут бронировать на вашем сайте без комиссии агрегатора.</p></details>
+      <details><summary data-t="tr_q2">Как обновить даты и цены?</summary><p data-t="tr_a2">Пришлите изменения. Мы обновим цены и даты выездов на сайте.</p></details>
+      <details><summary data-t="tr_q3">Что нужно для демо?</summary><p data-t="tr_a3">Пришлите название, программы туров, фото, цены и ближайшие даты выездов.</p></details>
+      <details><summary data-t="q5">Что, если я захочу уйти?</summary><p data-t="a5">Договор на 12 месяцев. Если выходите раньше — предупредите за 30 дней и оплатите бесплатный первый месяц (20 000 или 30 000 ֏), других штрафов нет. Сайт можно выкупить: 120 000 ֏ минус 10 000 ֏ за каждый месяц подписки. После 12 месяцев сайт ваш бесплатно.</p></details>
+      <details><summary data-t="q8">Кто вы вообще?</summary><p data-t="a8">SKIYAR — индивидуальный предприниматель в Армении, небольшая команда. Примеры работ — на этом сайте, договор и счёт — официально, на ИП.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="contact">
+  <div class="wrap fin-grid">
+    <div>
+      <h2 data-t="fnTitle">Пример вашего сайта может быть готов завтра</h2>
+      <p class="lead" data-t="fnSub">Напишите нам — за день сделаем пример с вашим названием. Пример бесплатный и ни к чему не обязывает.</p>
+      <a class="btn btn-main" target="_blank" rel="noopener" data-wa="tr_wa" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D1%83%D1%8E%20%D1%82%D1%83%D1%80%D1%8B%20%D0%B8%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE-%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20" data-t="tr_fnBtn">Написать в WhatsApp</a>
+    </div>
+    <div class="fin-c">
+      <div><small data-t="fnPhone">Телефон и WhatsApp</small><a href="https://wa.me/37498337187" target="_blank" rel="noopener">+374 98 337 187</a></div>
+      <div><small>Email</small><a href="mailto:skiyar.technologies@gmail.com">skiyar.technologies@gmail.com</a></div>
+      <div><small>Telegram</small><a href="https://t.me/SKIYAR_TECH" target="_blank" rel="noopener">@SKIYAR_TECH</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-big" data-t="h1">Ваш онлайн-администратор</p>
+    <div class="foot-cols">
+      <div><small data-t="ftSite">На сайте</small><a href="packages.html" data-t="navPk">Пакеты</a><a href="index.html#biz" data-t="navDemo">Ниши</a><a href="index.html#faq" data-t="navFaq">Вопросы</a></div>
+      <div><small>Instagram · Facebook</small><a href="https://www.instagram.com/skiyar_technologies/" target="_blank" rel="noopener">@skiyar_technologies</a><a href="https://www.facebook.com/profile.php?id=61596531779500" target="_blank" rel="noopener">SKIYAR</a></div>
+    </div>
+    <p class="foot-legal"><span data-t="legal">SKIYAR — ИП Скино Никита Владимирович, ИНН 20453381, Котайк, Армения</span> <a href="../privacy.html" data-t="privacy">Политика конфиденциальности</a></p>
+  </div>
+</footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" data-wa="tr_wa" href="https://wa.me/37498337187?text=%D0%94%D0%95%D0%9C%D0%9E%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D1%83%D1%8E%20%D1%82%D1%83%D1%80%D1%8B%20%D0%B8%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE-%D1%81%D0%B0%D0%B9%D1%82.%20%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3A%20"><i></i><span data-t="fab">Написать в WhatsApp</span></a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://skiyar-ai-admin.skiyar-templates.workers.dev/web/widget.js" data-tenant="skiyar" data-bottom="74" data-compact defer></script>
+</body>
+</html>

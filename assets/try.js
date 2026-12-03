@@ -9,7 +9,7 @@
   var pv = box.querySelector(".pv");
   var link = box.querySelector("#tyOpen");
   var wa = box.querySelector("#tyWa");
-  var K = { hotel: ["pvHotel", "pvHotelBtn", "pvHotelNo"], restaurant: ["pvRest", "pvRestBtn", "pvRestNo"], auto: ["pvAuto", "pvAutoBtn", "pvAutoNo"], clinic: ["pvClinic", "pvClinicBtn", "pvClinicNo"], courses: ["pvCourses", "pvCoursesBtn", "pvCoursesNo"], realty: ["pvRealty", "pvRealtyBtn", "pvRealtyNo"], repair: ["pvRepair", "pvRepairBtn", "pvRepairNo"], salon: ["pvSalon", "pvSalonBtn", "pvSalonNo"], shop: ["pvShop", "pvShopBtn", "pvShopNo"] };
+  var K = { hotel: ["pvHotel", "pvHotelBtn", "pvHotelNo"], restaurant: ["pvRest", "pvRestBtn", "pvRestNo"], auto: ["pvAuto", "pvAutoBtn", "pvAutoNo"], clinic: ["pvClinic", "pvClinicBtn", "pvClinicNo"], courses: ["pvCourses", "pvCoursesBtn", "pvCoursesNo"], realty: ["pvRealty", "pvRealtyBtn", "pvRealtyNo"], repair: ["pvRepair", "pvRepairBtn", "pvRepairNo"], salon: ["pvSalon", "pvSalonBtn", "pvSalonNo"], shop: ["pvShop", "pvShopBtn", "pvShopNo"], tours: ["ftTours", "pvToursBtn", "pvToursNo"] };
   var kind = "hotel";
 
   function clean(s) { return (s || "").replace(/[\u0000-\u001f\u007f<>{}]/g, "").replace(/\s+/g, " ").trim().slice(0, 60); }
@@ -30,7 +30,7 @@
     pv.querySelector(".pv-url b").textContent = slug(name) || "yourname";
     // новые ниши — снимок экрана телефона (375 px) их демо, а не обрезка широкой картинки
     var imageBase = (document.querySelector('link[rel="stylesheet"][href*="assets/"]') || {}).href;
-    pv.querySelector(".pv-img").src = /^(auto|clinic|courses|realty|repair|shop)$/.test(kind) ? new URL("img/shot-" + kind + "-" + window.SITE.lang() + ".webp", imageBase).href : base + kind + "/img/hero-800.webp";
+    pv.querySelector(".pv-img").src = /^(auto|clinic|courses|realty|repair|shop|tours)$/.test(kind) ? new URL("img/shot-" + kind + "-" + window.SITE.lang() + ".webp", imageBase).href : base + kind + "/img/hero-800.webp";
     var q = new URLSearchParams();
     if (name) q.set("name", name);
     q.set("lang", window.SITE.lang());
